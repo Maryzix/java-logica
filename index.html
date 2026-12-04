@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lógica em Java: exercícios por tópico</title>
+<meta name="description" content="Exercícios de lógica em Java por tópico: for, while, arrays, strings, coleções, OO e exceções. Com 50 testes de código que explicam acertos e erros.">
+<meta name="theme-color" content="#0d7c7e">
+<meta property="og:title" content="Lógica em Java: exercícios por tópico">
+<meta property="og:description" content="16 tópicos, 50 testes de escrever código com explicação de acertos e erros, dicas de código e de commits, e ideias de projetos de portfólio.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%98%95%3C/text%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f5f6fa;--card:#fff;--ink:#1b1f3b;--mut:#5d6385;--line:#dde0ee;--ac:#0d7c7e;--acbg:#d9f0f0;--ok:#1d7a3a;--okbg:#dff3e5;--no:#b3261e;--nobg:#fbe3e1;--code:#1e2235;--codeink:#e6e9ff;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12142a;--card:#1b1e3a;--ink:#eceefb;--mut:#a3a8cf;--line:#2d3158;--ac:#4fd1d3;--acbg:#16393f;--ok:#6fdc90;--okbg:#17352310;--no:#ff8f86;--nobg:#3d1b1f;--code:#0c0e1f}}
+:root[data-theme="dark"]{--bg:#12142a;--card:#1b1e3a;--ink:#eceefb;--mut:#a3a8cf;--line:#2d3158;--ac:#4fd1d3;--acbg:#16393f;--ok:#6fdc90;--okbg:#173523;--no:#ff8f86;--nobg:#3d1b1f;--code:#0c0e1f}
+html{color-scheme:light dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Bricolage Grotesque",system-ui,sans-serif}
+.w{max-width:1100px;margin:0 auto;padding:24px 16px 64px}
+h1{font-size:clamp(1.7rem,5vw,2.4rem);line-height:1.15;margin:0 0 6px}
+.sub{color:var(--mut);margin:0 0 18px}
+.bar{height:10px;background:var(--line);border-radius:6px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--ac);width:0;transition:width .3s}
+.tot{font-size:.9rem;color:var(--mut);margin:6px 0 20px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.tab{font:inherit;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:8px 12px;cursor:pointer}
+.tab[aria-selected=true]{background:var(--ac);border-color:var(--ac);color:#fff}
+.tab small{opacity:.75;margin-left:6px}
+.ex{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:16px}
+.ex.done{border-left:5px solid var(--ok)}
+.hd{display:flex;gap:8px;align-items:center;margin-bottom:8px;font-size:.85rem;color:var(--mut)}
+.lv{background:var(--acbg);color:var(--ac);border-radius:6px;padding:1px 8px;font-weight:700}
+.q{margin:0 0 10px;font-weight:500}
+pre{background:var(--code);color:var(--codeink);border-radius:8px;padding:12px;margin:0 0 12px;overflow-x:auto;font:400 .88rem/1.5 "JetBrains Mono",ui-monospace,monospace}
+.opts{display:grid;gap:8px}
+.opt{font:600 .9rem "JetBrains Mono",ui-monospace,monospace;text-align:left;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;padding:9px 12px;cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--ac)}
+.opt.ok{background:var(--okbg);border-color:var(--ok);color:var(--ok)}
+.opt.no{background:var(--nobg);border-color:var(--no);color:var(--no)}
+.fb{margin-top:10px;font-size:.95rem}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.btn{font:inherit;border:1px solid var(--ac);background:transparent;color:var(--ac);border-radius:8px;padding:7px 12px;cursor:pointer;font-weight:700}
+.btn.p{background:var(--ac);color:#fff}
+textarea{width:100%;min-height:110px;background:var(--code);color:var(--codeink);border:1px solid var(--line);border-radius:8px;padding:10px;font:400 .88rem/1.5 "JetBrains Mono",ui-monospace,monospace}
+.note{background:var(--acbg);border-radius:8px;padding:10px 12px;margin-top:8px;font-size:.95rem}
+button:focus-visible,textarea:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+h2{font-size:1.2rem;line-height:1.3;margin:0 0 8px}
+.st{display:flex;gap:10px;align-items:flex-start;margin:8px 0;cursor:pointer}
+.st input{margin-top:6px;width:18px;height:18px;flex:none;accent-color:var(--ac)}
+.lb{font-size:.85rem;font-weight:700;margin:4px 0}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:720px){.g2{grid-template-columns:1fr}}
+details.ex>summary{cursor:pointer;font-weight:700}
+textarea{min-height:170px;tab-size:4}
+.rs{background:none;border:0;color:var(--mut);cursor:pointer;font:inherit;text-decoration:underline;margin-top:20px}
+</style>
+</head>
+<body>
+<div class="w">
+<h1>Lógica em Java</h1>
+<p class="sub">Escolha um tópico e resolva na ordem: os exercícios ficam mais difíceis a cada passo. O último tópico simula perguntas de teste técnico de banco.</p>
+<div class="bar"><i id="pb"></i></div>
+<p class="tot" id="tot"></p>
+<div class="tabs" id="tabs" role="tablist"></div>
+<div id="list"></div>
+<button class="rs" id="rs">Zerar meu progresso</button>
+</div>
+<script>
+const T=[
+{id:'if',n:'Condicionais',e:[
+{t:'out',q:'O que este código imprime?',c:'int idade = 17;\nif (idade >= 18) {\n    System.out.println("Maior");\n} else {\n    System.out.println("Menor");\n}',o:['Maior','Menor','Erro de compilação','Nada'],a:1,x:'17 não é maior ou igual a 18, então entra no else.'},
+{t:'out',q:'O que este código imprime?',c:'int n = 15;\nif (n % 3 == 0 && n % 5 == 0)\n    System.out.println("FizzBuzz");\nelse if (n % 3 == 0)\n    System.out.println("Fizz");\nelse\n    System.out.println(n);',o:['FizzBuzz','Fizz','15','Buzz'],a:0,x:'15 é divisível por 3 e por 5. A primeira condição já é verdadeira e as outras são ignoradas.'},
+{t:'code',q:'Dada uma nota (double), imprima "Aprovado" se for 7 ou mais, "Recuperação" se estiver entre 5 e 6.99, e "Reprovado" abaixo disso.',h:'Teste a condição mais alta primeiro e use else if.',s:'if (nota >= 7) {\n    System.out.println("Aprovado");\n} else if (nota >= 5) {\n    System.out.println("Recuperação");\n} else {\n    System.out.println("Reprovado");\n}'}]},
+{id:'for',n:'for',e:[
+{t:'out',q:'O que este código imprime?',c:'for (int i = 1; i <= 3; i++) {\n    System.out.print(i + " ");\n}',o:['1 2 3','0 1 2 3','1 2','3 2 1'],a:0,x:'i começa em 1 e roda enquanto i <= 3, então imprime 1, 2 e 3.'},
+{t:'out',q:'Qual é o valor impresso?',c:'int soma = 0;\nfor (int i = 0; i < 5; i += 2) {\n    soma += i;\n}\nSystem.out.println(soma);',o:['10','6','4','9'],a:1,x:'i vale 0, 2 e 4. A soma é 0 + 2 + 4 = 6.'},
+{t:'code',q:'Imprima a tabuada de um número n, de 1 a 10, no formato "n x i = resultado".',h:'Use um for de 1 até 10 e monte o texto com concatenação.',s:'for (int i = 1; i <= 10; i++) {\n    System.out.println(n + " x " + i + " = " + (n * i));\n}'}]},
+{id:'while',n:'while',e:[
+{t:'out',q:'O que este código imprime?',c:'int x = 10;\nwhile (x > 12) {\n    x++;\n}\nSystem.out.println(x);',o:['10','12','13','Loop infinito'],a:0,x:'A condição já começa falsa. O corpo nunca executa e x continua 10.'},
+{t:'out',q:'Qual é o valor impresso?',c:'int n = 1234, c = 0;\nwhile (n > 0) {\n    n /= 10;\n    c++;\n}\nSystem.out.println(c);',o:['3','4','5','1234'],a:1,x:'Cada divisão por 10 remove um dígito: 1234, 123, 12, 1, 0. São 4 voltas.'},
+{t:'code',q:'Some os dígitos de um inteiro positivo n usando while. Exemplo: 1234 vira 10.',h:'n % 10 pega o último dígito e n / 10 remove ele.',s:'int soma = 0;\nwhile (n > 0) {\n    soma += n % 10;\n    n /= 10;\n}\nSystem.out.println(soma);'}]},
+{id:'dowhile',n:'do while',e:[
+{t:'out',q:'O que este código imprime?',c:'int i = 5;\ndo {\n    System.out.println(i);\n    i++;\n} while (i < 5);',o:['Nada','5','5 6 7 ... (infinito)','Erro de compilação'],a:1,x:'O do while testa a condição só no final. O corpo roda uma vez antes da primeira checagem.'},
+{t:'out',q:'Qual é o valor impresso?',c:'int t = 0;\ndo {\n    t += 3;\n} while (t < 10);\nSystem.out.println(t);',o:['9','10','12','15'],a:2,x:'t passa por 3, 6, 9 e 12. Com 9 ainda é menor que 10 e repete, com 12 para.'},
+{t:'code',q:'Peça um número ao usuário com Scanner e repita enquanto ele digitar um valor negativo. Ao final, imprima o número válido.',h:'Declare o int antes do do e leia dentro do bloco.',s:'Scanner sc = new Scanner(System.in);\nint num;\ndo {\n    System.out.print("Digite um número não negativo: ");\n    num = sc.nextInt();\n} while (num < 0);\nSystem.out.println("Você digitou " + num);'}]},
+{id:'arr',n:'Arrays',e:[
+{t:'out',q:'Qual é o valor impresso?',c:'int[] v = {4, 8, 15};\nSystem.out.println(v[1] + v.length);',o:['11','83','19','4'],a:0,x:'v[1] vale 8 e v.length vale 3. São dois números, então soma: 11.'},
+{t:'out',q:'O que este código imprime?',c:'int[] v = new int[3];\nv[0] = 5;\nSystem.out.println(v[1]);',o:['null','0','5','Erro'],a:1,x:'Arrays de int começam com 0 em todas as posições.'},
+{t:'code',q:'Dado um array int[] nums, encontre e imprima o maior valor sem usar métodos prontos.',h:'Comece com o primeiro elemento como maior e compare com os demais.',s:'int maior = nums[0];\nfor (int i = 1; i < nums.length; i++) {\n    if (nums[i] > maior) {\n        maior = nums[i];\n    }\n}\nSystem.out.println(maior);'}]},
+{id:'str',n:'Strings',e:[
+{t:'out',q:'Qual é o valor impresso?',c:'String s = "Java";\nSystem.out.println(s.length() + s.charAt(0));',o:['4J','78','J4','4'],a:1,x:'length() é int e charAt(0) é o char J, que vale 74 como número. 4 + 74 = 78.'},
+{t:'out',q:'O que estas duas linhas imprimem?',c:'String a = "oi";\nString b = new String("oi");\nSystem.out.println(a == b);\nSystem.out.println(a.equals(b));',o:['true e true','false e true','true e false','false e false'],a:1,x:'== compara referências (objetos diferentes) e equals compara o conteúdo. Use sempre equals para texto.'},
+{t:'code',q:'Verifique se uma String palavra é um palíndromo (ex.: "arara") e imprima "Sim" ou "Não".',h:'Compare cada posição i com a posição simétrica length - 1 - i.',s:'boolean pal = true;\nfor (int i = 0; i < palavra.length() / 2; i++) {\n    if (palavra.charAt(i) != palavra.charAt(palavra.length() - 1 - i)) {\n        pal = false;\n        break;\n    }\n}\nSystem.out.println(pal ? "Sim" : "Não");'}]},
+{id:'try',n:'try / catch',e:[
+{t:'out',q:'O que este código imprime?',c:'try {\n    int r = 10 / 0;\n    System.out.println("A");\n} catch (ArithmeticException e) {\n    System.out.println("B");\n} finally {\n    System.out.println("C");\n}',o:['A C','B','B C','Erro não tratado'],a:2,x:'A divisão por zero lança a exceção antes do "A". O catch imprime B e o finally sempre roda, imprimindo C.'},
+{t:'out',q:'O que este código imprime?',c:'try {\n    int[] v = new int[2];\n    v[2] = 1;\n} catch (ArrayIndexOutOfBoundsException e) {\n    System.out.println("fora");\n}\nSystem.out.println("fim");',o:['fora fim','fim','fora','Erro não tratado'],a:0,x:'O índice 2 não existe em um array de tamanho 2. O catch trata o erro e o programa segue até o "fim".'},
+{t:'code',q:'Converta a String texto para int com Integer.parseInt. Se não for um número, capture a exceção e imprima "Valor inválido".',h:'O erro lançado pelo parseInt se chama NumberFormatException.',s:'try {\n    int valor = Integer.parseInt(texto);\n    System.out.println(valor);\n} catch (NumberFormatException e) {\n    System.out.println("Valor inválido");\n}'}]},
+{id:'met',n:'Métodos',e:[
+{t:'out',q:'Qual é o valor impresso?',c:'static int dobro(int n) {\n    return n * 2;\n}\n\nSystem.out.println(dobro(dobro(3)));',o:['6','9','12','18'],a:2,x:'dobro(3) retorna 6 e dobro(6) retorna 12.'},
+{t:'out',q:'Qual é o valor impresso?',c:'static void troca(int a) {\n    a = 99;\n}\n\nint x = 1;\ntroca(x);\nSystem.out.println(x);',o:['1','99','0','Erro'],a:0,x:'Em Java tipos primitivos são passados por cópia. O método altera só a cópia e x continua 1.'},
+{t:'code',q:'Escreva o método static boolean ehPrimo(int n) que retorna true se n for primo.',h:'Números menores que 2 não são primos. Teste divisores de 2 até a raiz de n.',s:'static boolean ehPrimo(int n) {\n    if (n < 2) return false;\n    for (int i = 2; i * i <= n; i++) {\n        if (n % i == 0) return false;\n    }\n    return true;\n}'}]}
+];
+const X={
+if:[{t:'code',q:'Dado um ano (int), imprima se ele é bissexto. Regra: divisível por 4, exceto os divisíveis por 100, a menos que também sejam divisíveis por 400.',h:'Combine os testes com && e || e use parênteses.',s:'if ((ano % 4 == 0 && ano % 100 != 0) || ano % 400 == 0) {\n    System.out.println("Bissexto");\n} else {\n    System.out.println("Não bissexto");\n}'}],
+for:[{t:'code',q:'Imprima um triângulo de asteriscos com n linhas (linha 1 com 1 asterisco, linha 2 com 2, e assim por diante).',h:'Use um for dentro de outro: o de fora conta as linhas e o de dentro imprime os asteriscos.',s:'for (int i = 1; i <= n; i++) {\n    for (int j = 1; j <= i; j++) {\n        System.out.print("*");\n    }\n    System.out.println();\n}'}],
+while:[{t:'code',q:'Sequência de Collatz: se n é par, divida por 2; se é ímpar, faça 3n + 1. Conte quantos passos até chegar a 1.',h:'O laço roda enquanto n != 1. Use n % 2 para saber se é par.',s:'int passos = 0;\nwhile (n != 1) {\n    if (n % 2 == 0) n /= 2;\n    else n = 3 * n + 1;\n    passos++;\n}\nSystem.out.println(passos);'}],
+dowhile:[{t:'out',q:'O que este código imprime?',c:'int i = 0;\ndo {\n    i++;\n    if (i == 2) continue;\n    System.out.print(i + " ");\n} while (i < 4);',o:['1 2 3 4','1 3 4','1 3','3 4'],a:1,x:'Quando i vale 2, o continue pula o print, mas ainda avalia a condição do while. Imprime 1, 3 e 4.'}],
+arr:[{t:'code',q:'Inverta o array int[] v no próprio array, sem criar outro array.',h:'Troque v[i] com v[v.length - 1 - i] só até a metade do array.',s:'for (int i = 0; i < v.length / 2; i++) {\n    int tmp = v[i];\n    v[i] = v[v.length - 1 - i];\n    v[v.length - 1 - i] = tmp;\n}'}],
+str:[{t:'code',q:'Conte quantas vogais (a, e, i, o, u) existem em uma String texto, ignorando maiúsculas.',h:'Passe o texto para minúsculas e use indexOf numa String com as vogais.',s:'int total = 0;\nString t = texto.toLowerCase();\nfor (int i = 0; i < t.length(); i++) {\n    if ("aeiou".indexOf(t.charAt(i)) >= 0) total++;\n}\nSystem.out.println(total);'}],
+try:[{t:'out',q:'O que este código imprime?',c:'static int f() {\n    try {\n        return 1;\n    } finally {\n        System.out.println("F");\n    }\n}\n\nSystem.out.println(f());',o:['F e depois 1','1 e depois F','Só 1','Erro'],a:0,x:'O finally roda antes de o método devolver o valor. Imprime F e depois o main imprime 1.'}],
+met:[{t:'code',q:'Escreva um método recursivo static long fatorial(int n).',h:'Todo método recursivo precisa de um caso base. Aqui é n <= 1.',s:'static long fatorial(int n) {\n    if (n <= 1) return 1;\n    return n * fatorial(n - 1);\n}'}]};
+T.forEach(t=>t.e.push(...(X[t.id]||[])));
+T.push(
+{id:'sw',n:'switch',e:[
+{t:'out',q:'O que este código imprime?',c:'int d = 2;\nswitch (d) {\n    case 1: System.out.print("Seg");\n    case 2: System.out.print("Ter");\n    case 3: System.out.print("Qua"); break;\n    default: System.out.print("X");\n}',o:['Ter','TerQua','TerQuaX','SegTerQua'],a:1,x:'Sem break, o fluxo cai no case seguinte. Começa no 2, imprime Ter e Qua e para no break.'},
+{t:'out',q:'O que este código imprime?',c:'String s = "b";\nswitch (s) {\n    case "a" -> System.out.println(1);\n    case "b" -> System.out.println(2);\n    default -> System.out.println(3);\n}',o:['1','2','3','2 e 3'],a:1,x:'Com a seta (->) não há queda para o próximo case. Só o case "b" executa.'},
+{t:'code',q:'Dado um número de 1 a 7, imprima o dia da semana (1 = domingo) usando switch. Para outros valores, imprima "Inválido".',h:'Use default para o caso inválido.',s:'switch (dia) {\n    case 1 -> System.out.println("Domingo");\n    case 2 -> System.out.println("Segunda");\n    case 3 -> System.out.println("Terça");\n    case 4 -> System.out.println("Quarta");\n    case 5 -> System.out.println("Quinta");\n    case 6 -> System.out.println("Sexta");\n    case 7 -> System.out.println("Sábado");\n    default -> System.out.println("Inválido");\n}'}]},
+{id:'al',n:'ArrayList',e:[
+{t:'out',q:'O que este código imprime?',c:'ArrayList<Integer> l = new ArrayList<>();\nl.add(10);\nl.add(20);\nl.remove(0);\nSystem.out.println(l.get(0) + " " + l.size());',o:['10 1','20 1','20 2','10 2'],a:1,x:'remove(0) tira o elemento do índice 0 (o 10). Sobra só o 20 na posição 0 e o tamanho é 1.'},
+{t:'out',q:'O que este código imprime?',c:'List<Integer> l = new ArrayList<>(List.of(1, 2, 3, 4));\nl.remove(Integer.valueOf(3));\nSystem.out.println(l);',o:['[1, 2, 4]','[1, 2, 3]','[1, 3, 4]','Erro'],a:0,x:'Com um Integer, remove apaga o valor 3. Com um int (l.remove(3)) apagaria o índice 3.'},
+{t:'code',q:'Dada uma ArrayList<Integer> nums, remova todos os números pares.',h:'Remover dentro de um for-each causa erro. Use removeIf ou percorra de trás para frente.',s:'nums.removeIf(n -> n % 2 == 0);\n\n// ou, com for de trás para frente:\nfor (int i = nums.size() - 1; i >= 0; i--) {\n    if (nums.get(i) % 2 == 0) nums.remove(i);\n}'}]},
+{id:'mx',n:'Matrizes',e:[
+{t:'out',q:'Qual é o valor impresso?',c:'int[][] m = {{1, 2}, {3, 4}};\nSystem.out.println(m[1][0]);',o:['1','2','3','4'],a:2,x:'O primeiro índice é a linha e o segundo é a coluna. m[1][0] é a linha 1, coluna 0: o 3.'},
+{t:'out',q:'Qual é o valor impresso?',c:'int[][] m = {{1,2,3},{4,5,6},{7,8,9}};\nint s = 0;\nfor (int i = 0; i < 3; i++) {\n    s += m[i][i];\n}\nSystem.out.println(s);',o:['15','45','12','18'],a:0,x:'Soma a diagonal principal: 1 + 5 + 9 = 15.'},
+{t:'code',q:'Dada uma matriz int[][] m, imprima a soma de cada linha.',h:'Dois for: o de fora percorre as linhas, o de dentro as colunas. Zere a soma a cada linha.',s:'for (int i = 0; i < m.length; i++) {\n    int soma = 0;\n    for (int j = 0; j < m[i].length; j++) {\n        soma += m[i][j];\n    }\n    System.out.println("Linha " + i + ": " + soma);\n}'}]},
+{id:'oo',n:'Classes e objetos',e:[
+{t:'out',q:'Qual é o valor impresso?',c:'class Conta {\n    double saldo;\n    void depositar(double v) { saldo += v; }\n}\n\nConta c = new Conta();\nc.depositar(50);\nc.depositar(25);\nSystem.out.println(c.saldo);',o:['25.0','50.0','75.0','0.0'],a:2,x:'O saldo começa em 0.0 e cada depósito soma: 50 + 25 = 75.0.'},
+{t:'out',q:'Qual é o valor impresso? (usando a classe Conta acima)',c:'Conta a = new Conta();\nConta b = a;\nb.saldo = 100;\nSystem.out.println(a.saldo);',o:['0.0','100.0','Erro','null'],a:1,x:'b = a copia a referência, não o objeto. As duas variáveis apontam para o mesmo objeto.'},
+{t:'code',q:'Crie a classe Conta com saldo privado, o getter getSaldo(), depositar(double) que ignora valores não positivos e sacar(double) que retorna boolean (false se não houver saldo).',h:'Use private no atributo. O sacar só altera o saldo se o valor for válido e houver saldo suficiente.',s:'public class Conta {\n    private double saldo;\n\n    public double getSaldo() { return saldo; }\n\n    public void depositar(double v) {\n        if (v > 0) saldo += v;\n    }\n\n    public boolean sacar(double v) {\n        if (v <= 0 || v > saldo) return false;\n        saldo -= v;\n        return true;\n    }\n}'}]},
+{id:'he',n:'Herança',e:[
+{t:'out',q:'O que este código imprime?',c:'class Animal { void som() { System.out.println("..."); } }\nclass Cao extends Animal {\n    void som() { System.out.println("Au"); }\n}\n\nAnimal a = new Cao();\na.som();',o:['...','Au','Erro de compilação','... e Au'],a:1,x:'Polimorfismo: o método executado é o do objeto real (Cao), não o do tipo da variável.'},
+{t:'out',q:'O que este código imprime?',c:'class A { A() { System.out.print("A"); } }\nclass B extends A { B() { System.out.print("B"); } }\n\nnew B();',o:['B','A','AB','BA'],a:2,x:'O construtor da classe pai roda primeiro (super() implícito) e depois o do filho.'},
+{t:'code',q:'Crie a classe abstrata Funcionario com o atributo salario e o método abstrato double bonus(). Crie Gerente (bônus de 20% do salário) e Analista (10%).',h:'Subclasses usam extends e implementam bonus() com @Override.',s:'abstract class Funcionario {\n    protected double salario;\n    Funcionario(double salario) { this.salario = salario; }\n    abstract double bonus();\n}\n\nclass Gerente extends Funcionario {\n    Gerente(double s) { super(s); }\n    @Override double bonus() { return salario * 0.20; }\n}\n\nclass Analista extends Funcionario {\n    Analista(double s) { super(s); }\n    @Override double bonus() { return salario * 0.10; }\n}'}]},
+{id:'co',n:'Set e Map',e:[
+{t:'out',q:'Qual é o valor impresso?',c:'Set<Integer> s = new HashSet<>();\ns.add(1);\ns.add(2);\ns.add(1);\nSystem.out.println(s.size());',o:['1','2','3','Erro'],a:1,x:'Um Set não aceita repetidos. O segundo add(1) é ignorado.'},
+{t:'out',q:'O que este código imprime?',c:'Map<String, Integer> m = new HashMap<>();\nm.put("a", 1);\nm.put("a", 5);\nSystem.out.println(m.get("a") + " " + m.size());',o:['1 2','5 1','5 2','1 1'],a:1,x:'Usar a mesma chave substitui o valor. Fica uma entrada só: a = 5.'},
+{t:'code',q:'Dado um String[] palavras, conte quantas vezes cada palavra aparece usando um Map e imprima o resultado.',h:'Use getOrDefault(palavra, 0) + 1 para atualizar a contagem.',s:'Map<String, Integer> freq = new HashMap<>();\nfor (String p : palavras) {\n    freq.put(p, freq.getOrDefault(p, 0) + 1);\n}\nfor (Map.Entry<String, Integer> e : freq.entrySet()) {\n    System.out.println(e.getKey() + ": " + e.getValue());\n}'}]},
+{id:'ex',n:'Exceções próprias',e:[
+{t:'out',q:'O que este código imprime?',c:'class SaldoException extends Exception {\n    SaldoException(String m) { super(m); }\n}\n\ntry {\n    throw new SaldoException("sem saldo");\n} catch (SaldoException e) {\n    System.out.println(e.getMessage());\n}',o:['SaldoException','sem saldo','Nada','Erro de compilação'],a:1,x:'getMessage() devolve o texto passado ao construtor da exceção.'},
+{t:'out',q:'O que este código imprime?',c:'static void f() throws Exception {\n    throw new Exception("erro");\n}\n\ntry {\n    f();\n    System.out.println("ok");\n} catch (Exception e) {\n    System.out.println("pegou");\n}',o:['ok','pegou','ok e pegou','Erro'],a:1,x:'A exceção interrompe o try antes do println("ok") e o fluxo vai direto para o catch.'},
+{t:'code',q:'Crie a exceção checada SaldoInsuficienteException. No método sacar(double v) de uma Conta, lance essa exceção se v for maior que o saldo. Mostre o uso com try/catch.',h:'A exceção estende Exception e o método precisa declarar throws.',s:'class SaldoInsuficienteException extends Exception {\n    SaldoInsuficienteException(String msg) { super(msg); }\n}\n\nvoid sacar(double v) throws SaldoInsuficienteException {\n    if (v > saldo) {\n        throw new SaldoInsuficienteException("Saldo insuficiente");\n    }\n    saldo -= v;\n}\n\ntry {\n    conta.sacar(500);\n} catch (SaldoInsuficienteException e) {\n    System.out.println(e.getMessage());\n}'}]},
+{id:'bk',n:'Teste técnico (banco)',e:[
+{t:'out',q:'Em sistemas financeiros isso importa muito. O que este código imprime?',c:'double a = 0.1 + 0.2;\nSystem.out.println(a == 0.3);',o:['true','false','Erro','0.3'],a:1,x:'O double guarda aproximações binárias e 0.1 + 0.2 dá 0.30000000000000004. Em dinheiro real se usa BigDecimal.'},
+{t:'code',q:'Dados capital, taxa (% ao mês) e meses, calcule o montante com juros compostos usando um for e imprima com 2 casas decimais.',h:'A cada mês: montante = montante * (1 + taxa / 100). Formate com String.format("%.2f", ...).',s:'double montante = capital;\nfor (int i = 0; i < meses; i++) {\n    montante *= (1 + taxa / 100);\n}\nSystem.out.println(String.format("%.2f", montante));'},
+{t:'code',q:'Dado um double[] transacoes (positivo = depósito, negativo = saque), imprima o saldo final, o maior saque e a quantidade de depósitos.',h:'Use três variáveis e atualize todas em um único laço.',s:'double saldo = 0, maiorSaque = 0;\nint depositos = 0;\nfor (double t : transacoes) {\n    saldo += t;\n    if (t > 0) depositos++;\n    if (t < 0 && -t > maiorSaque) maiorSaque = -t;\n}\nSystem.out.println(saldo + " | " + maiorSaque + " | " + depositos);'},
+{t:'code',q:'Dado um int[] valores e um alvo, ache dois valores cuja soma seja igual ao alvo e imprima os índices. Faça em uma única passada, usando um Map.',h:'Para cada valor, procure no Map se já passou o número alvo - valor.',s:'Map<Integer, Integer> vistos = new HashMap<>();\nfor (int i = 0; i < valores.length; i++) {\n    int falta = alvo - valores[i];\n    if (vistos.containsKey(falta)) {\n        System.out.println(vistos.get(falta) + " e " + i);\n        break;\n    }\n    vistos.put(valores[i], i);\n}'}]}
+);
+let S={},cur='if';
+try{S=JSON.parse(localStorage.getItem('javalogica')||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem('javalogica',JSON.stringify(S))}catch(e){}};
+const $=id=>document.getElementById(id);
+function el(t,c,x){const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function cnt(t){return t.e.filter((_,i)=>S[t.id+i]).length}
+function prog(){const all=T.reduce((a,t)=>a+t.e.length,0),d=T.reduce((a,t)=>a+cnt(t),0);
+$('pb').style.width=(100*d/all)+'%';$('tot').textContent=d+' de '+all+' exercícios concluídos'}
+function tabs(){const b=$('tabs');b.textContent='';T.forEach(t=>{const x=el('button','tab',t.n);x.setAttribute('role','tab');x.setAttribute('aria-selected',t.id===cur);
+x.appendChild(el('small',null,cnt(t)+'/'+t.e.length));x.onclick=()=>{cur=t.id;tabs();list()};b.appendChild(x)});const p=el('button','tab','Projetos para portfólio');p.setAttribute('role','tab');p.setAttribute('aria-selected',cur==='proj');p.onclick=()=>{cur='proj';tabs();list()};b.appendChild(p);const d=el('button','tab','Boas práticas');d.setAttribute('role','tab');d.setAttribute('aria-selected',cur==='dic');d.onclick=()=>{cur='dic';tabs();list()};b.appendChild(d);const q=el('button','tab','Testes de código');q.setAttribute('role','tab');q.setAttribute('aria-selected',cur==='cod');q.onclick=()=>{cur='cod';tabs();list()};b.appendChild(q)}
+function done(k,card){S[k]=true;save();card.classList.add('done');prog();tabs()}
+function list(){const L=$('list');L.textContent='';if(cur==='proj'){proj(L);return}if(cur==='dic'){dicas(L);return}if(cur==='cod'){cods(L);return}const t=T.find(x=>x.id===cur);
+t.e.forEach((ex,i)=>{const k=t.id+i,card=el('div','ex'+(S[k]?' done':''));
+const hd=el('div','hd');hd.appendChild(el('span','lv',['Fácil','Médio','Desafio','Avançado'][i]));hd.appendChild(el('span',null,ex.t==='out'?'Qual é a saída?':'Escreva o código'));card.appendChild(hd);
+card.appendChild(el('p','q',ex.q));
+if(ex.c){const p=el('pre',null,ex.c);card.appendChild(p)}
+if(ex.t==='out'){const g=el('div','opts'),fb=el('div','fb');
+ex.o.forEach((o,j)=>{const b=el('button','opt',o);b.onclick=()=>{[...g.children].forEach((c,m)=>{c.disabled=true;if(m===ex.a)c.classList.add('ok')});
+if(j===ex.a){fb.textContent='Correto! '+ex.x;done(k,card)}else{b.classList.add('no');fb.textContent='Quase. '+ex.x}};g.appendChild(b)});
+card.appendChild(g);card.appendChild(fb)}
+else{const ta=el('textarea');ta.placeholder='Escreva sua solução aqui, antes de ver a resposta.';ta.setAttribute('aria-label','Sua solução');card.appendChild(ta);
+const r=el('div','row'),n=el('div');
+const h=el('button','btn','Ver dica'),s=el('button','btn','Ver solução'),d=el('button','btn p','Resolvi');
+h.onclick=()=>{n.textContent='';n.appendChild(el('div','note','Dica: '+ex.h))};
+s.onclick=()=>{n.textContent='';n.appendChild(el('pre',null,ex.s))};
+d.onclick=()=>done(k,card);
+r.append(h,s,d);card.appendChild(r);card.appendChild(n)}
+L.appendChild(card)})}
+const P=[
+{n:'API de conta digital com Spring Boot',lv:'Comece por aqui',why:'É o projeto que mais se parece com o dia a dia de um banco: cadastro, saldo, transferência e extrato, com regras de negócio e consistência de dados.',st:'Java 21, Spring Boot 3, Spring Data JPA, PostgreSQL, Flyway, JUnit 5, Docker',s:[
+['Crie o projeto','No Spring Initializr, escolha Maven, Java 21 e as dependências Web, JPA, Validation, PostgreSQL Driver e Security.'],
+['Modele o banco','Tabelas cliente, conta e transacao criadas com migrations do Flyway. Use BigDecimal para dinheiro, nunca double.'],
+['Separe as camadas','Controller recebe a requisição, Service guarda a regra e Repository acessa o banco. Use records como DTOs e não exponha as entidades.'],
+['Crie os endpoints','POST /clientes, POST /contas, POST /contas/{id}/depositos, POST /transferencias e GET /contas/{id}/extrato com paginação.'],
+['Proteja as regras','Use @Transactional na transferência, impeça saldo negativo e use @Version (lock otimista) para evitar duas operações simultâneas na mesma conta.'],
+['Trate os erros','Valide com Bean Validation e centralize as respostas de erro em um @RestControllerAdvice usando ProblemDetail.'],
+['Evite duplicidade','Aceite um header Idempotency-Key na transferência, para que repetir a chamada não debite duas vezes.'],
+['Escreva testes','JUnit 5 e Mockito para os services e Testcontainers para testar o repositório com um Postgres de verdade.'],
+['Documente','Swagger com springdoc-openapi e um README com diagrama de arquitetura e como rodar. Escreva o README também em inglês.'],
+['Automatize','Docker Compose com app e banco, e um GitHub Actions que roda os testes a cada push.']]},
+{n:'Autenticação e segurança com JWT',lv:'Segurança',why:'Segurança é um dos filtros mais fortes em banco. Mostrar que você pensa nisso desde o início chama atenção.',st:'Spring Security 6, JWT, BCrypt, Bucket4j, OWASP',s:[
+['Senhas seguras','Guarde só o hash com BCryptPasswordEncoder. Nunca grave nem registre a senha em log.'],
+['Login com JWT','O endpoint /auth/login devolve um token de curta duração (15 min) e um refresh token. A API fica stateless.'],
+['Filtro de segurança','Configure um SecurityFilterChain que valida o token em cada requisição e libera só /auth/** e a documentação.'],
+['Perfis e permissões','Crie os papéis CLIENTE e ADMIN e proteja os métodos com @PreAuthorize. Um cliente só acessa a própria conta.'],
+['Limite tentativas','Use Bucket4j para limitar tentativas de login por IP e bloqueie a conta após várias falhas.'],
+['Proteja os dados','Mascare CPF e número de conta nos logs, guarde segredos em variáveis de ambiente e restrinja o CORS.'],
+['Auditoria','Registre quem fez o quê e quando em uma tabela de auditoria para operações sensíveis.'],
+['Revise com o OWASP','Percorra o OWASP Top 10 e anote no README o que você tratou em cada item.'],
+['Extra: segundo fator','Adicione um código TOTP (como o Google Authenticator) para transferências acima de um valor.']]},
+{n:'Antifraude com mensageria (Kafka)',lv:'Nível pleno',why:'Mostra que você entende sistemas distribuídos, eventos e consistência, assuntos comuns em arquiteturas de banco.',st:'Kafka ou RabbitMQ, Spring Kafka, microsserviços, Docker Compose, Prometheus e Grafana',s:[
+['Divida em dois serviços','Um serviço de pagamentos (o projeto 1) e um serviço de antifraude separado.'],
+['Publique eventos','Ao criar uma transferência, o pagamentos publica o evento TransferenciaCriada em um tópico Kafka.'],
+['Crie as regras','O antifraude consome o evento e aprova ou bloqueia: valor muito alto, horário incomum, várias transferências em 1 minuto, destino novo.'],
+['Devolva o resultado','O antifraude publica TransferenciaAprovada ou TransferenciaBloqueada e o pagamentos atualiza o status.'],
+['Garanta a entrega','Estude o padrão Outbox, use retry com backoff e uma fila de mensagens mortas (DLQ) para as falhas.'],
+['Rastreie tudo','Coloque um correlationId em todos os logs e exponha métricas com Actuator, Micrometer, Prometheus e Grafana.'],
+['Suba tudo junto','Docker Compose com os dois serviços, Kafka e banco, com o passo a passo no README.']]},
+{n:'Painel de câmbio com API externa resiliente',lv:'Integração',why:'Integrar com APIs de terceiros é rotina em banco, e uma falha externa não pode derrubar o seu sistema.',st:'RestClient, Resilience4j, Caffeine ou Redis, WireMock',s:[
+['Escolha uma API pública','Por exemplo as cotações do Banco Central (PTAX) ou o ViaCEP. Leia a documentação oficial antes.'],
+['Consuma com RestClient','Crie o client em uma classe própria e converta a resposta para um DTO seu.'],
+['Defina timeouts','Nunca chame uma API externa sem timeout de conexão e de leitura.'],
+['Resiliência','Use Resilience4j: retry, circuit breaker e um fallback que devolve a última cotação conhecida.'],
+['Cache','Guarde as cotações em cache (Caffeine ou Redis) com tempo de expiração.'],
+['Teste sem internet','Simule a API e as falhas dela com WireMock.']]}
+];
+function proj(L){
+L.appendChild(el('div','note','Faça na ordem: o projeto 1 primeiro e o 2 (segurança) em cima dele. Os outros dois ampliam o portfólio. Use só dados fictícios, nunca dados reais de pessoas.'));
+P.forEach((p,i)=>{const c=el('div','ex');c.style.marginTop='16px';
+const hd=el('div','hd');hd.appendChild(el('span','lv',p.lv));const ct=el('span');hd.appendChild(ct);c.appendChild(hd);
+c.appendChild(el('h2',null,(i+1)+'. '+p.n));c.appendChild(el('p','q',p.why));c.appendChild(el('p','q','Tecnologias: '+p.st));
+const up=()=>{ct.textContent=p.s.filter((_,j)=>S['p'+i+'_'+j]).length+'/'+p.s.length+' passos'};up();
+p.s.forEach((s,j)=>{const k='p'+i+'_'+j,lb=el('label','st'),cb=el('input');cb.type='checkbox';cb.checked=!!S[k];
+cb.onchange=()=>{S[k]=cb.checked;save();up()};
+const sp=el('span');sp.appendChild(el('b',null,s[0]+'. '));sp.appendChild(document.createTextNode(s[1]));lb.append(cb,sp);c.appendChild(lb)});
+L.appendChild(c)});
+L.appendChild(el('div','note','Para chamar atenção: um projeto bem acabado vale mais que quatro pela metade. Capriche no README (problema, decisões e como rodar, em português e inglês), faça commits pequenos e claros, mantenha testes passando e conte suas decisões em um post no LinkedIn. Esta lista segue o que vagas Java de banco costumam pedir (Spring Boot, microsserviços, mensageria, segurança e testes). Confira as vagas atuais do PagBank e do Itaú para ajustar.'))}
+const D=[
+['Use nomes que explicam','O nome deve dizer o que a variável guarda. Ninguém deveria precisar adivinhar.','int d;\ndouble v1;','int diasAtraso;\ndouble valorParcela;'],
+['Um método, uma tarefa','Se você precisa de "e" para descrever o método, divida-o em dois.','void processar() {\n    // valida, calcula, salva e imprime\n}','void validar(Pedido p) { ... }\nBigDecimal calcularTotal(Pedido p) { ... }\nvoid salvar(Pedido p) { ... }'],
+['Sem números mágicos','Dê nome aos valores fixos para o código se explicar sozinho.','if (idade >= 18) { ... }','private static final int IDADE_MINIMA = 18;\n\nif (idade >= IDADE_MINIMA) { ... }'],
+['Retorne cedo','Trate o erro primeiro e deixe o caminho principal sem aninhamento.','if (valor > 0) {\n    if (valor <= saldo) {\n        saldo -= valor;\n    }\n}','if (valor <= 0) throw new IllegalArgumentException("Valor invalido");\nif (valor > saldo) throw new SaldoInsuficienteException();\nsaldo -= valor;'],
+['Dinheiro é BigDecimal','O double erra contas com centavos. Em sistema financeiro isso é bug grave.','double total = 0.1 + 0.2;','BigDecimal total = new BigDecimal("0.10")\n    .add(new BigDecimal("0.20"));'],
+['Nunca engula exceções','Um catch vazio esconde o problema e deixa o bug impossível de achar.','try {\n    salvar(conta);\n} catch (Exception e) {\n}','try {\n    salvar(conta);\n} catch (DataAccessException e) {\n    log.error("Falha ao salvar conta {}", conta.getId(), e);\n    throw new ErroInternoException("Nao foi possivel salvar", e);\n}'],
+['DTO em vez de entidade','Devolva só o que o cliente precisa. Nunca exponha a entidade do banco (nem a senha).','@GetMapping("/{id}")\nUsuario buscar(@PathVariable Long id) { ... }','public record UsuarioResponse(Long id, String nome) {}\n\n@GetMapping("/{id}")\nUsuarioResponse buscar(@PathVariable Long id) { ... }']
+];
+const C=[
+['Prepare o .gitignore','Faça isso uma vez, antes do primeiro commit. Assim lixo e segredos nunca vão para o repositório.','target/\n.idea/\n.env\napplication-local.properties'],
+['Crie uma branch para a tarefa','Não trabalhe direto na main. Use uma branch por funcionalidade.','git switch -c feat/transferencia'],
+['Veja o que mudou','Olhe as alterações antes de commitar. Se algo estranho aparecer, pare e entenda.','git status\ngit diff'],
+['Escolha o que entra','Adicione só os arquivos da mesma ideia. Evite git add . sem olhar.','git add src/main/java/Conta.java'],
+['Confira o que vai entrar','Uma última olhada no que foi para a área de staging.','git diff --staged'],
+['Escreva a mensagem','Use o formato tipo(escopo): resumo.','git commit -m "feat(conta): adiciona deposito"'],
+['Envie para o GitHub','Na primeira vez use -u para ligar sua branch à remota.','git push -u origin feat/transferencia'],
+['Abra um Pull Request','Descreva o que fez e como testar. Faça o merge na main quando os testes passarem.','']
+];
+function dicas(L){
+L.appendChild(el('h2',null,'Dicas de código'));
+D.forEach(d=>{const c=el('div','ex');c.appendChild(el('h2',null,d[0]));c.appendChild(el('p','q',d[1]));
+const a=el('div','lb','Evite');a.style.color='var(--no)';c.appendChild(a);c.appendChild(el('pre',null,d[2]));
+const b=el('div','lb','Prefira');b.style.color='var(--ok)';c.appendChild(b);c.appendChild(el('pre',null,d[3]));L.appendChild(c)});
+const h=el('h2',null,'Dicas de commit: passo a passo');h.style.marginTop='28px';L.appendChild(h);
+const c=el('div','ex');
+C.forEach((s,j)=>{const k='d'+j,lb=el('label','st'),cb=el('input');cb.type='checkbox';cb.checked=!!S[k];
+cb.onchange=()=>{S[k]=cb.checked;save()};
+const sp=el('span');sp.appendChild(el('b',null,(j+1)+'. '+s[0]+'. '));sp.appendChild(document.createTextNode(s[1]));lb.append(cb,sp);c.appendChild(lb);
+if(s[2]){const p=el('pre',null,s[2]);p.style.marginLeft='28px';c.appendChild(p)}});
+L.appendChild(c);
+const t=el('div','ex');t.appendChild(el('h2',null,'Os tipos de commit'));
+[['feat','nova funcionalidade'],['fix','correção de bug'],['refactor','melhora o código sem mudar o comportamento'],['test','criação ou ajuste de testes'],['docs','README e documentação'],['chore','build, dependências e ajustes gerais'],['ci','pipeline do GitHub Actions']].forEach(x=>{const p=el('p','q');p.style.margin='4px 0';p.appendChild(el('b',null,x[0]+': '));p.appendChild(document.createTextNode(x[1]));t.appendChild(p)});
+L.appendChild(t);
+const m=el('div','ex');m.appendChild(el('h2',null,'Como escrever a mensagem'));
+['Resumo com até uns 50 caracteres, sem ponto final.','Um commit, uma ideia. Se precisou de "e" para explicar, são dois commits.','Escolha um idioma (português ou inglês) e use sempre o mesmo. Em portfólio, inglês costuma ser bem visto.','Quando precisar, explique o porquê no corpo da mensagem (rode git commit sem -m).'].forEach(x=>{const p=el('p','q','• '+x);p.style.margin='4px 0';m.appendChild(p)});
+const e1=el('div','lb','Evite');e1.style.color='var(--no)';m.appendChild(e1);m.appendChild(el('pre',null,'ajustes\narrumei as coisas\nfinal v2'));
+const e2=el('div','lb','Prefira');e2.style.color='var(--ok)';m.appendChild(e2);m.appendChild(el('pre',null,'fix(transferencia): impede saldo negativo\ntest(conta): cobre saque sem saldo\ndocs: explica como rodar com Docker'));
+const e3=el('div','lb','Exemplo com corpo');m.appendChild(e3);m.appendChild(el('pre',null,'feat(transferencia): valida saldo antes de debitar\n\nEvita saldo negativo em transferencias simultaneas.\nUsa @Version para lock otimista na conta.'));
+L.appendChild(m)}
+const A=(...w)=>new RegExp(w.map(x=>'(?=[\\s\\S]*'+x+')').join(''));
+const GN=['Condicionais','for','while e do while','Arrays','Strings','Métodos','Coleções','Classes e herança','Exceções','Banco'];
+const K=[
+['Par ou ímpar','Dado um int n, imprima "Par" ou "Impar".','O resto da divisão por 2 mostra se o número é par.',[[/%\s*2/,'usar n % 2 (o resto é 0 nos pares)'],[/if\s*\(/,'um if/else (escolhe entre as duas mensagens)'],[A('"Par"','"Impar"'),'as duas saídas "Par" e "Impar" (cada caminho imprime a sua)']],'if (n % 2 == 0) System.out.println("Par");\nelse System.out.println("Impar");'],
+['Maior de dois','Dados dois int a e b, imprima o maior.','Compare a com b, ou use Math.max.',[[/[<>]=?|Math\.max/,'comparar os dois valores (sem comparar não dá para saber o maior)'],[/println\s*\(/,'imprimir o resultado (o enunciado pede a saída)']],'System.out.println(Math.max(a, b));'],
+['Desconto','Dado double compra: se for maior que 100, aplique 10% de desconto e imprima o total; senão imprima o valor sem desconto.','Desconto de 10% é multiplicar por 0.9.',[[/>\s*100/,'condição compra > 100 (o desconto só vale acima de 100)'],[/0\.9|0\.1|\*\s*90|10\s*\/\s*100/,'cálculo do desconto de 10% (multiplicar por 0.9)'],[/else/,'caminho else (quem não tem desconto também precisa de saída)']],'if (compra > 100) {\n    System.out.println(compra * 0.9);\n} else {\n    System.out.println(compra);\n}'],
+['Sinal do número','Dado int n, imprima "Positivo", "Negativo" ou "Zero".','São três casos: use else if.',[[/else\s+if/,'else if (são três casos, e dois if soltos não bastam)'],[A('"Positivo"','"Negativo"','"Zero"'),'as três saídas "Positivo", "Negativo" e "Zero"'],[/[<>]\s*0/,'comparar com 0 (separa positivo de negativo)']],'if (n > 0) System.out.println("Positivo");\nelse if (n < 0) System.out.println("Negativo");\nelse System.out.println("Zero");'],
+['Triângulo válido','Dados int a, b e c (lados), imprima "Valido" se cada lado for menor que a soma dos outros dois; senão "Invalido".','Três comparações ligadas com &&.',[[/&&/,'&& (as três condições precisam valer juntas)'],[/(\+[\s\S]*){3}/,'as três somas de dois lados (basta uma falhar para não formar triângulo)'],[A('"Valido"','"Invalido"'),'as saídas "Valido" e "Invalido"']],'if (a < b + c && b < a + c && c < a + b) {\n    System.out.println("Valido");\n} else {\n    System.out.println("Invalido");\n}'],
+['Soma de 1 até n','Dado int n, imprima a soma de 1 até n.','Acumule o total em uma variável iniciada em 0.',[[/for\s*\(/,'um for (repete a soma a cada número)'],[/\+=|=\s*\w+\s*\+/,'acumular com += (guarda o total a cada volta)'],[/=\s*0\s*;/,'acumulador iniciado em 0 (senão a soma começa errada)']],'int soma = 0;\nfor (int i = 1; i <= n; i++) {\n    soma += i;\n}\nSystem.out.println(soma);'],
+['Pares de 1 a 20','Imprima os números pares de 1 a 20.','Teste o resto da divisão ou pule de 2 em 2.',[[/for\s*\(/,'um for (percorre os números)'],[/%\s*2|\+=\s*2|\+\s*2\s*\)/,'filtrar pares com % 2 == 0 ou pular de 2 em 2'],[/20/,'limite 20 (o laço precisa chegar até 20)']],'for (int i = 2; i <= 20; i += 2) {\n    System.out.println(i);\n}'],
+['Fatorial','Dado int n, imprima n! (ex.: 5! = 120).','Multiplique em vez de somar, e comece em 1.',[[/for\s*\(/,'um for (percorre de 2 até n)'],[/\*=|=\s*\w+\s*\*/,'multiplicação acumulada (n! é um produto)'],[/=\s*1\s*;/,'acumulador iniciado em 1 (iniciar em 0 zeraria tudo)']],'long fat = 1;\nfor (int i = 2; i <= n; i++) {\n    fat *= i;\n}\nSystem.out.println(fat);'],
+['Contagem regressiva','Imprima de 10 até 1 e depois "Fogo!".','O for também pode diminuir: i--.',[[/--|-=\s*1/,'contador decrescente i-- (vai de 10 até 1)'],[/"Fogo!"/,'mensagem "Fogo!" no final'],[/for\s*\(/,'um for começando em 10']],'for (int i = 10; i >= 1; i--) {\n    System.out.println(i);\n}\nSystem.out.println("Fogo!");'],
+['Quadrados','Imprima de 1 a 5 no formato "2 ao quadrado = 4".','Monte o texto com + e use i * i.',[[/for\s*\(/,'um for de 1 a 5'],[/\*/,'multiplicar i * i (é o quadrado)'],[/ao quadrado\s*=/,'o texto "ao quadrado ="']],'for (int i = 1; i <= 5; i++) {\n    System.out.println(i + " ao quadrado = " + (i * i));\n}'],
+['Dobrar até passar de 1000','Começando em 1, dobre o valor até passar de 1000 e imprima quantas dobras foram feitas.','Conte as dobras dentro do laço.',[[/while\s*\(/,'um while (não sabemos de antemão quantas voltas serão)'],[/\*=\s*2|\*\s*2/,'dobrar com *= 2'],[/\+\+|\+=\s*1/,'contador de dobras incrementado (é ele que se imprime)']],'int v = 1, dobras = 0;\nwhile (v <= 1000) {\n    v *= 2;\n    dobras++;\n}\nSystem.out.println(dobras);'],
+['Soma dos dígitos','Dado int n positivo, imprima a soma dos seus dígitos (123 dá 6).','n % 10 pega o último dígito e n / 10 remove ele.',[[/while\s*\(/,'um while (o número de dígitos varia)'],[/%\s*10/,'n % 10 (pega o último dígito)'],[/\/=?\s*10/,'n / 10 (descarta o último dígito, senão o laço nunca termina)']],'int soma = 0;\nwhile (n > 0) {\n    soma += n % 10;\n    n /= 10;\n}\nSystem.out.println(soma);'],
+['Inverter número','Dado int n, imprima o número invertido (123 vira 321).','Pegue o último dígito e empurre para o resultado: r = r * 10 + dígito.',[[/while\s*\(/,'um while (repete até acabarem os dígitos)'],[/%\s*10/,'n % 10 (último dígito)'],[/\*\s*10/,'r * 10 (abre espaço para o próximo dígito do resultado)']],'int r = 0;\nwhile (n > 0) {\n    r = r * 10 + n % 10;\n    n /= 10;\n}\nSystem.out.println(r);'],
+['Menu com do while','Use do while: leia uma opção com Scanner e repita até o usuário digitar 0.','O do while executa ao menos uma vez e testa no final.',[[/do\s*\{/,'do { (executa ao menos uma vez antes de testar)'],[/\}\s*while\s*\(\s*\w+\s*(!=|>)\s*0\s*\)\s*;/,'while (opcao != 0); (repete até digitar 0, e o ; no final é obrigatório)'],[/nextInt|Scanner/,'ler a opção com Scanner dentro do laço']],'Scanner sc = new Scanner(System.in);\nint op;\ndo {\n    System.out.print("Opcao: ");\n    op = sc.nextInt();\n} while (op != 0);'],
+['MDC (Euclides)','Dados int a e b, imprima o MDC usando o algoritmo de Euclides.','Enquanto b != 0: troque (a, b) por (b, a % b).',[[/while\s*\(\s*\w+\s*(!=|>)\s*0/,'while (b != 0) (Euclides repete até o resto ser 0)'],[/%/,'usar o resto a % b (é o coração do algoritmo)'],[/println/,'imprimir o MDC no final']],'while (b != 0) {\n    int r = a % b;\n    a = b;\n    b = r;\n}\nSystem.out.println(a);'],
+['Soma do array','Dado int[] v, imprima a soma de todos os elementos.','Um for-each resolve em poucas linhas.',[[/for\s*\(/,'um laço sobre o array'],[/\.length|:\s*\w+\s*\)/,'percorrer o array inteiro (v.length ou for-each)'],[/\+=/,'acumular com +=']],'int soma = 0;\nfor (int x : v) {\n    soma += x;\n}\nSystem.out.println(soma);'],
+['Menor valor','Dado int[] v, imprima o menor valor sem usar Arrays.sort.','Comece com o primeiro elemento como menor.',[[/<\s*\w|\w\s*>/,'comparar com < (para achar o menor)'],[/\[0\]|MAX_VALUE/,'valor inicial seguro (v[0] ou Integer.MAX_VALUE)'],[/for\s*\(/,'um laço sobre o array']],'int menor = v[0];\nfor (int x : v) {\n    if (x < menor) menor = x;\n}\nSystem.out.println(menor);'],
+['Contar pares','Dado int[] v, imprima quantos números são pares.','Um contador que sobe quando x % 2 == 0.',[[/%\s*2\s*==\s*0/,'x % 2 == 0 (identifica um par)'],[/\+\+|\+=\s*1/,'contador incrementado'],[/for\s*\(/,'um laço sobre o array']],'int c = 0;\nfor (int x : v) {\n    if (x % 2 == 0) c++;\n}\nSystem.out.println(c);'],
+['Média','Dado int[] v, imprima a média como double.','int / int perde os decimais: converta antes de dividir.',[[/\(\s*double\s*\)|1\.0\s*\*|\*\s*1\.0|double\s+\w+\s*=\s*0/,'usar double na conta (int / int descarta os decimais)'],[/\/\s*\(?\s*(\(double\)\s*)?\w+\.length/,'dividir pela quantidade (v.length)'],[/\+=/,'somar os elementos']],'double soma = 0;\nfor (int x : v) soma += x;\nSystem.out.println(soma / v.length);'],
+['Busca no array','Dados int[] v e int alvo, imprima o índice onde alvo aparece, ou -1 se não existir.','Guarde -1 e troque quando achar.',[[/==\s*alvo|alvo\s*==/,'comparar cada elemento com alvo'],[/-1/,'valor -1 quando não achar'],[/for\s*\(/,'um laço com índice']],'int pos = -1;\nfor (int i = 0; i < v.length; i++) {\n    if (v[i] == alvo) { pos = i; break; }\n}\nSystem.out.println(pos);'],
+['Inverter texto','Dada String s, imprima o texto ao contrário.','Percorra do último índice até 0.',[[/charAt|toCharArray|StringBuilder/,'acessar cada caractere'],[/reverse\s*\(\)|length\s*\(\)\s*-\s*1|--/,'andar de trás para frente (ou usar reverse())'],[/print/,'imprimir o resultado']],'String r = "";\nfor (int i = s.length() - 1; i >= 0; i--) {\n    r += s.charAt(i);\n}\nSystem.out.println(r);'],
+['Contar uma letra','Dados String s e char c, imprima quantas vezes c aparece em s.','charAt(i) devolve um char, que se compara com ==.',[[/charAt|toCharArray/,'acessar cada caractere'],[/==\s*c|c\s*==/,'comparar com == (char é primitivo, não precisa de equals)'],[/\+\+|\+=\s*1/,'contador incrementado']],'int cont = 0;\nfor (int i = 0; i < s.length(); i++) {\n    if (s.charAt(i) == c) cont++;\n}\nSystem.out.println(cont);'],
+['Maiúsculas e tamanho','Dada String nome, imprima o nome em MAIÚSCULAS e, na linha de baixo, o tamanho dele.','Dois métodos da String resolvem.',[[/toUpperCase\s*\(\)/,'toUpperCase() (devolve a versão em maiúsculas)'],[/length\s*\(\)/,'length() (em String é método, com parênteses)']],'System.out.println(nome.toUpperCase());\nSystem.out.println(nome.length());'],
+['Trocar palavra','Dada String frase: se contiver "banco", imprima a frase trocando "banco" por "BANCO".','contains testa e replace troca.',[[/contains\s*\(\s*"banco"|indexOf\s*\(\s*"banco"/,'testar se a frase contém "banco"'],[/replace\s*\(\s*"banco"\s*,\s*"BANCO"\s*\)/,'replace("banco", "BANCO") (troca todas as ocorrências)']],'if (frase.contains("banco")) {\n    System.out.println(frase.replace("banco", "BANCO"));\n}'],
+['Contar palavras','Dada String frase, imprima quantas palavras ela tem (separadas por espaço).','split quebra o texto em um array.',[[/split\s*\(/,'split(" ") (quebra o texto nos espaços)'],[/\.length\b/,'.length do array (sem parênteses: array não tem método)']],'System.out.println(frase.split(" ").length);'],
+['Método soma','Escreva o método static int soma(int a, int b).','Não esqueça o return.',[[/static\s+int\s+soma\s*\(\s*int\s+\w+\s*,\s*int\s+\w+\s*\)/,'assinatura static int soma(int a, int b)'],[/return\s+[^;]*\+/,'return com a soma (sem return o método não devolve nada)']],'static int soma(int a, int b) {\n    return a + b;\n}'],
+['Método ehPar','Escreva static boolean ehPar(int n).','A própria comparação já é um boolean.',[[/static\s+boolean\s+ehPar\s*\(\s*int\s+\w+\s*\)/,'assinatura static boolean ehPar(int n)'],[/%\s*2/,'n % 2 (resto da divisão por 2)'],[/return/,'return (devolve o resultado)']],'static boolean ehPar(int n) {\n    return n % 2 == 0;\n}'],
+['Maior de três','Escreva static int maior(int a, int b, int c).','Math.max pode ser aninhado.',[[/static\s+int\s+maior\s*\(\s*int\s+\w+\s*,\s*int\s+\w+\s*,\s*int\s+\w+\s*\)/,'assinatura com três parâmetros int'],[/Math\.max|>/,'comparar os valores'],[/return/,'return (devolve o maior)']],'static int maior(int a, int b, int c) {\n    return Math.max(a, Math.max(b, c));\n}'],
+['Média de array','Escreva static double media(int[] v).','Use double para não perder os decimais.',[[/static\s+double\s+media\s*\(\s*int\s*\[\]\s*\w+\s*\)/,'assinatura static double media(int[] v)'],[/\.length/,'dividir por v.length'],[/return/,'return (devolve a média)']],'static double media(int[] v) {\n    double soma = 0;\n    for (int x : v) soma += x;\n    return soma / v.length;\n}'],
+['Potência recursiva','Escreva static long potencia(int base, int exp) de forma recursiva.','Caso base: exp == 0 devolve 1.',[[/potencia\s*\(\s*int\s+\w+\s*,\s*int\s+\w+\s*\)/,'assinatura potencia(int base, int exp)'],[/\w+\s*(==|<=)\s*[01]\s*\)/,'caso base (sem ele a recursão nunca para)'],[/potencia\s*\([\s\S]*potencia\s*\(/,'chamada recursiva (o método chama a si mesmo com expoente menor)']],'static long potencia(int base, int exp) {\n    if (exp == 0) return 1;\n    return base * potencia(base, exp - 1);\n}'],
+['Criar uma lista','Crie um ArrayList<String> com 3 nomes e imprima o tamanho dele.','Em lista, o tamanho é size().',[[/ArrayList\s*<\s*String\s*>/,'ArrayList<String> (lista de textos)'],[/\.add\s*\(/,'add() (adiciona os nomes)'],[/\.size\s*\(\)/,'size() (em lista é método, não length)']],'ArrayList<String> nomes = new ArrayList<>();\nnomes.add("Ana");\nnomes.add("Bia");\nnomes.add("Caio");\nSystem.out.println(nomes.size());'],
+['Somar uma lista','Dada List<Integer> nums, imprima a soma.','O for-each funciona em listas.',[[/for\s*\(/,'um laço sobre a lista'],[/\.get\s*\(|:\s*nums/,'ler os elementos (get(i) ou for-each)'],[/\+=/,'acumular com +=']],'int soma = 0;\nfor (int n : nums) soma += n;\nSystem.out.println(soma);'],
+['Remover negativos','Dada List<Integer> nums, remova todos os números negativos.','Remover dentro de um for-each dá erro. Procure removeIf.',[[/removeIf|\.remove\s*\(|Iterator/,'removeIf ou iterator (remover num for-each lança exceção)'],[/<\s*0/,'condição < 0']],'nums.removeIf(n -> n < 0);'],
+['Valores distintos','Dado int[] v, imprima quantos valores distintos existem, usando um Set.','Um Set ignora repetidos.',[[/HashSet|Set\s*</,'um Set (não guarda repetidos)'],[/\.add\s*\(/,'add() de cada valor'],[/\.size\s*\(\)/,'size() (quantidade de distintos)']],'Set<Integer> s = new HashSet<>();\nfor (int x : v) s.add(x);\nSystem.out.println(s.size());'],
+['Frequência com Map','Dado String[] palavras, conte quantas vezes cada palavra aparece usando um Map e imprima.','getOrDefault(p, 0) + 1 resolve a primeira vez.',[[/HashMap|Map\s*</,'um Map (palavra e quantidade)'],[/getOrDefault|containsKey|merge/,'tratar a primeira vez da palavra (getOrDefault evita null)'],[/\.put\s*\(|merge/,'put() (atualiza a contagem)']],'Map<String, Integer> f = new HashMap<>();\nfor (String p : palavras) {\n    f.put(p, f.getOrDefault(p, 0) + 1);\n}\nSystem.out.println(f);'],
+['Classe Pessoa','Crie a classe Pessoa com os atributos privados String nome e int idade, e os getters.','Atributo private e acesso por métodos get.',[[/class\s+Pessoa/,'class Pessoa'],[/private\s+String\s+nome[\s\S]*private\s+int\s+idade|private\s+int\s+idade[\s\S]*private\s+String\s+nome/,'atributos private (encapsulamento: ninguém altera de fora)'],[/getNome\s*\(\)[\s\S]*getIdade\s*\(\)|getIdade\s*\(\)[\s\S]*getNome\s*\(\)/,'getNome() e getIdade() (o único acesso de leitura)']],'class Pessoa {\n    private String nome;\n    private int idade;\n    public String getNome() { return nome; }\n    public int getIdade() { return idade; }\n}'],
+['Construtor','Na classe Pessoa, crie um construtor que receba nome e idade.','Construtor não tem tipo de retorno e usa o nome da classe.',[[/Pessoa\s*\(\s*String\s+\w+\s*,\s*int\s+\w+\s*\)/,'construtor Pessoa(String nome, int idade) (sem tipo de retorno)'],[/this\.\w+\s*=/,'this.campo = parâmetro (separa o atributo do parâmetro)']],'public Pessoa(String nome, int idade) {\n    this.nome = nome;\n    this.idade = idade;\n}'],
+['Sacar com regra','Na classe Conta (atributo double saldo), crie boolean sacar(double v): só saca se v > 0 e v <= saldo, e devolve se deu certo.','Retorne false nos casos inválidos.',[[/boolean\s+sacar\s*\(\s*double\s+\w+\s*\)/,'assinatura boolean sacar(double v)'],[/<=\s*saldo|saldo\s*>=|>\s*saldo/,'comparar com o saldo (não pode sacar mais do que tem)'],[/return\s+false[\s\S]*return\s+true|return\s+true[\s\S]*return\s+false/,'return false e return true (informa se deu certo)']],'public boolean sacar(double v) {\n    if (v <= 0 || v > saldo) return false;\n    saldo -= v;\n    return true;\n}'],
+['Herança','Crie a classe Cachorro que estende Animal e sobrescreve o método falar().','Use extends e @Override.',[[/class\s+Cachorro\s+extends\s+Animal/,'extends Animal (herda os comportamentos)'],[/@Override/,'@Override (o compilador avisa se a assinatura estiver errada)'],[/falar\s*\(\s*\)/,'o método falar()']],'class Cachorro extends Animal {\n    @Override\n    void falar() {\n        System.out.println("Au");\n    }\n}'],
+['Interface','Crie a interface Pagavel com o método double valor() e a classe Boleto que a implementa.','Quem implementa precisa escrever o método.',[[/interface\s+Pagavel/,'interface Pagavel'],[/class\s+Boleto\s+implements\s+Pagavel/,'Boleto implements Pagavel (assina o contrato)'],[/valor\s*\(\s*\)/,'o método valor() (obrigatório ao implementar)']],'interface Pagavel {\n    double valor();\n}\n\nclass Boleto implements Pagavel {\n    public double valor() { return 150.0; }\n}'],
+['Divisão segura','Divida a por b e, se ocorrer divisão por zero, imprima "Erro".','A exceção da divisão inteira por zero é ArithmeticException.',[[/try\s*\{/,'try { (o código que pode falhar)'],[/catch\s*\(\s*ArithmeticException/,'catch (ArithmeticException e) (é a exceção da divisão por zero)'],[/"Erro"/,'imprimir "Erro" dentro do catch']],'try {\n    System.out.println(a / b);\n} catch (ArithmeticException e) {\n    System.out.println("Erro");\n}'],
+['parseInt seguro','Converta a String s para int; se não for um número, imprima "Invalido".','Integer.parseInt lança NumberFormatException.',[[/parseInt/,'Integer.parseInt(s) (faz a conversão)'],[/catch\s*\(\s*NumberFormatException/,'catch (NumberFormatException e) (é o erro do parseInt)'],[/"Invalido"/,'imprimir "Invalido" no catch']],'try {\n    int n = Integer.parseInt(s);\n    System.out.println(n);\n} catch (NumberFormatException e) {\n    System.out.println("Invalido");\n}'],
+['Fechar recurso','Abra um Scanner e garanta que ele seja fechado mesmo se ocorrer um erro.','Pesquise try-with-resources ou finally.',[[/try\s*\(\s*Scanner|finally\s*\{[\s\S]*close\s*\(\s*\)/,'try-with-resources ou finally com close() (fecha mesmo se houver erro)'],[/new\s+Scanner/,'criar o Scanner']],'try (Scanner sc = new Scanner(System.in)) {\n    int n = sc.nextInt();\n    System.out.println(n);\n}'],
+['Lançar exceção','Escreva static void validarIdade(int idade) que lança IllegalArgumentException se idade < 0.','throw lança. throws só declara.',[[/static\s+void\s+validarIdade\s*\(\s*int\s+\w+\s*\)/,'assinatura static void validarIdade(int idade)'],[/<\s*0/,'condição idade < 0'],[/throw\s+new\s+IllegalArgumentException/,'throw new IllegalArgumentException (lança o erro)']],'static void validarIdade(int idade) {\n    if (idade < 0) {\n        throw new IllegalArgumentException("Idade invalida");\n    }\n}'],
+['Exceção própria','Crie a exceção checada SaldoInsuficienteException, que recebe uma mensagem no construtor.','Exceção checada estende Exception.',[[/class\s+SaldoInsuficienteException\s+extends\s+Exception/,'extends Exception (exceção checada)'],[/super\s*\(/,'super(mensagem) (repassa o texto para a classe pai)'],[/String\s+\w+/,'receber a mensagem (String) no construtor']],'class SaldoInsuficienteException extends Exception {\n    public SaldoInsuficienteException(String msg) {\n        super(msg);\n    }\n}'],
+['Juros compostos','Dados double capital, double taxa (% ao mês) e int meses, imprima o montante com 2 casas decimais.','A cada mês: montante *= (1 + taxa / 100).',[[/for\s*\(|Math\.pow/,'repetir mês a mês ou Math.pow (juros incidem sobre o montante)'],[/1\s*\+\s*\(?\s*taxa\s*\/\s*100/,'(1 + taxa / 100) (taxa em % vira um fator)'],[/%\.2f|round|setScale/,'formatar com 2 casas (%.2f)']],'double m = capital;\nfor (int i = 0; i < meses; i++) {\n    m *= (1 + taxa / 100);\n}\nSystem.out.println(String.format("%.2f", m));'],
+['Parcelas com BigDecimal','Dados BigDecimal total e int parcelas, imprima o valor de cada parcela com 2 casas (arredondando HALF_UP).','divide aceita a escala e o modo de arredondamento.',[[/BigDecimal/,'BigDecimal (dinheiro não usa double)'],[/\.divide\s*\(/,'divide() (BigDecimal não usa o operador /)'],[/HALF_UP|setScale/,'arredondar com 2 casas (divide sem escala pode lançar exceção)']],'System.out.println(total.divide(new BigDecimal(parcelas), 2, RoundingMode.HALF_UP));'],
+['Validar CPF (formato)','Dada String cpf (só números), imprima "OK" se tiver 11 dígitos; senão "Invalido".','Confira o tamanho e se são só dígitos.',[[/length\s*\(\)\s*==\s*11/,'length() == 11 (tamanho do CPF)'],[/matches\s*\(|isDigit|parseLong/,'conferir que são só dígitos (matches ou isDigit)'],[A('"OK"','"Invalido"'),'as saídas "OK" e "Invalido"']],'if (cpf.length() == 11 && cpf.matches("[0-9]+")) {\n    System.out.println("OK");\n} else {\n    System.out.println("Invalido");\n}'],
+['Maior saque','Dado double[] mov (valores negativos são saques), imprima o maior saque como valor positivo.','Se x < 0, o saque é -x.',[[/<\s*0/,'detectar o saque (valor < 0)'],[/-\s*\w+|Math\.abs/,'transformar em positivo (-x ou Math.abs)'],[/for\s*\(/,'um laço sobre as movimentações']],'double maior = 0;\nfor (double x : mov) {\n    if (x < 0 && -x > maior) maior = -x;\n}\nSystem.out.println(maior);'],
+['Cheque especial','Dados double saldo, limite e valor: imprima "Aprovado" se valor <= saldo + limite; senão "Negado".','O disponível é saldo + limite.',[[/saldo\s*\+\s*limite|limite\s*\+\s*saldo/,'saldo + limite (o disponível inclui o cheque especial)'],[/<=|>=/,'<= (valor igual ao disponível ainda é aprovado)'],[A('"Aprovado"','"Negado"'),'as saídas "Aprovado" e "Negado"']],'if (valor <= saldo + limite) System.out.println("Aprovado");\nelse System.out.println("Negado");']
+];
+function cods(L){
+const n=()=>K.filter((_,i)=>S['c'+i]).length;
+const top=el('div','note');L.appendChild(top);
+const up=()=>{top.textContent='Leia o enunciado à esquerda, escreva o código à direita e clique em Corrigir. Resolvidos: '+n()+' de '+K.length+'. O corretor confere a estrutura do código e não executa. Se o seu jeito for diferente e correto, compare com a solução e use Marcar como resolvido.'};up();
+K.forEach((k,i)=>{
+if(i%5===0){const h=el('h2',null,GN[i/5]);h.style.margin='22px 0 8px';L.appendChild(h)}
+const d=document.createElement('details');d.className='ex'+(S['c'+i]?' done':'');
+d.appendChild(el('summary',null,(i+1)+'. '+k[0]));
+const g=el('div','g2');g.style.marginTop='12px';
+const l=el('div');l.appendChild(el('p','q','O que fazer: '+k[1]));l.appendChild(el('div','note','Dica: '+k[2]));
+const r=el('div'),ta=el('textarea');ta.placeholder='Escreva o código aqui';ta.setAttribute('aria-label','Seu código');ta.spellcheck=false;
+const out=el('div','fb'),row=el('div','row');
+const ok=()=>{S['c'+i]=true;save();d.classList.add('done');up()};
+const b1=el('button','btn p','Corrigir'),b2=el('button','btn','Ver solução'),b3=el('button','btn','Marcar como resolvido');
+b1.onclick=()=>{out.textContent='';const code=ta.value.replace(/\/\/.*|\/\*[\s\S]*?\*\//g,'');
+if(!code.trim()){out.textContent='Escreva seu código primeiro.';return}
+const rs=k[3].map(x=>[x[0].test(code),x[1]]),hit=rs.filter(x=>x[0]).length,all=hit===rs.length;
+const hd=el('p','q',all?'Acertou! Seu código tem tudo o que o exercício pede.':'Ainda não: '+hit+' de '+rs.length+' pontos conferem.');
+hd.style.fontWeight='700';hd.style.color=all?'var(--ok)':'var(--no)';out.appendChild(hd);
+rs.forEach(x=>{const p=el('p','q',(x[0]?'✔ Certo: ':'✘ Faltou ou está diferente: ')+x[1]);p.style.margin='4px 0';p.style.color=x[0]?'var(--ok)':'var(--no)';out.appendChild(p)});
+if(all)ok()};
+b2.onclick=()=>{out.textContent='';out.appendChild(el('pre',null,k[4]))};
+b3.onclick=()=>{ok();out.textContent='Marcado como resolvido.'};
+row.append(b1,b2,b3);r.append(ta,row,out);g.append(l,r);d.appendChild(g);L.appendChild(d)})}
+$('rs').onclick=()=>{if(confirm('Apagar todo o progresso?')){S={};save();prog();tabs();list()}};
+prog();tabs();list();
+</script>
+</body>
+</html>
