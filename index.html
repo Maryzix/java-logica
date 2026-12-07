@@ -5,29 +5,29 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Lógica em Java: exercícios por tópico</title>
 <meta name="description" content="Exercícios de lógica em Java por tópico: for, while, arrays, strings, coleções, OO e exceções. Com 50 testes de código que explicam acertos e erros.">
-<meta name="theme-color" content="#0d7c7e">
+<meta name="theme-color" content="#7c3aed">
 <meta property="og:title" content="Lógica em Java: exercícios por tópico">
 <meta property="og:description" content="16 tópicos, 50 testes de escrever código com explicação de acertos e erros, dicas de código e de commits, e ideias de projetos de portfólio.">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%98%95%3C/text%3E%3C/svg%3E">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f5f6fa;--card:#fff;--ink:#1b1f3b;--mut:#5d6385;--line:#dde0ee;--ac:#0d7c7e;--acbg:#d9f0f0;--ok:#1d7a3a;--okbg:#dff3e5;--no:#b3261e;--nobg:#fbe3e1;--code:#1e2235;--codeink:#e6e9ff;
+:root{--bg:#faf5ff;--card:#fff;--ink:#2a1b4a;--mut:#6b5b8a;--line:#e6d9f5;--ac:#7c3aed;--btn:#7c3aed;--acbg:#ede9fe;--ok:#0e7490;--okbg:#cffafe;--no:#be185d;--nobg:#fce7f3;--code:#1f1637;--codeink:#efe7ff;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12142a;--card:#1b1e3a;--ink:#eceefb;--mut:#a3a8cf;--line:#2d3158;--ac:#4fd1d3;--acbg:#16393f;--ok:#6fdc90;--okbg:#17352310;--no:#ff8f86;--nobg:#3d1b1f;--code:#0c0e1f}}
-:root[data-theme="dark"]{--bg:#12142a;--card:#1b1e3a;--ink:#eceefb;--mut:#a3a8cf;--line:#2d3158;--ac:#4fd1d3;--acbg:#16393f;--ok:#6fdc90;--okbg:#173523;--no:#ff8f86;--nobg:#3d1b1f;--code:#0c0e1f}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#170f2e;--card:#221640;--ink:#f3ecff;--mut:#b8a6dd;--line:#3a2a63;--ac:#a78bfa;--btn:#7c3aed;--acbg:#2e1f55;--ok:#67e8f9;--okbg:#0f3a47;--no:#f9a8d4;--nobg:#4a1a3a;--code:#0f0a22}}
+:root[data-theme="dark"]{--bg:#170f2e;--card:#221640;--ink:#f3ecff;--mut:#b8a6dd;--line:#3a2a63;--ac:#a78bfa;--btn:#7c3aed;--acbg:#2e1f55;--ok:#67e8f9;--okbg:#0f3a47;--no:#f9a8d4;--nobg:#4a1a3a;--code:#0f0a22}
 html{color-scheme:light dark}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Bricolage Grotesque",system-ui,sans-serif}
 .w{max-width:1100px;margin:0 auto;padding:24px 16px 64px}
-h1{font-size:clamp(1.7rem,5vw,2.4rem);line-height:1.15;margin:0 0 6px}
+h1{font-size:clamp(1.7rem,5vw,2.4rem);line-height:1.15;margin:0 0 6px;background:linear-gradient(90deg,#ec4899,#7c3aed,#06b6d4);-webkit-background-clip:text;background-clip:text;color:transparent}
 .sub{color:var(--mut);margin:0 0 18px}
 .bar{height:10px;background:var(--line);border-radius:6px;overflow:hidden}
-.bar i{display:block;height:100%;background:var(--ac);width:0;transition:width .3s}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#ec4899,#7c3aed,#06b6d4);width:0;transition:width .3s}
 .tot{font-size:.9rem;color:var(--mut);margin:6px 0 20px}
 .tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
 .tab{font:inherit;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:8px 12px;cursor:pointer}
-.tab[aria-selected=true]{background:var(--ac);border-color:var(--ac);color:#fff}
+.tab[aria-selected=true]{background:var(--btn);border-color:var(--btn);color:#fff}
 .tab small{opacity:.75;margin-left:6px}
 .ex{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:16px}
 .ex.done{border-left:5px solid var(--ok)}
@@ -43,7 +43,7 @@ pre{background:var(--code);color:var(--codeink);border-radius:8px;padding:12px;m
 .fb{margin-top:10px;font-size:.95rem}
 .row{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
 .btn{font:inherit;border:1px solid var(--ac);background:transparent;color:var(--ac);border-radius:8px;padding:7px 12px;cursor:pointer;font-weight:700}
-.btn.p{background:var(--ac);color:#fff}
+.btn.p{background:var(--btn);border-color:var(--btn);color:#fff}
 textarea{width:100%;min-height:110px;background:var(--code);color:var(--codeink);border:1px solid var(--line);border-radius:8px;padding:10px;font:400 .88rem/1.5 "JetBrains Mono",ui-monospace,monospace}
 .note{background:var(--acbg);border-radius:8px;padding:10px 12px;margin-top:8px;font-size:.95rem}
 button:focus-visible,textarea:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
@@ -55,6 +55,16 @@ h2{font-size:1.2rem;line-height:1.3;margin:0 0 8px}
 @media(max-width:720px){.g2{grid-template-columns:1fr}}
 details.ex>summary{cursor:pointer;font-weight:700}
 textarea{min-height:170px;tab-size:4}
+.sk{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:14px}
+.fl{text-align:center;font-size:2.4rem;line-height:1}.fl b{display:block;font-size:1.3rem;margin-top:4px}.fl small{display:block;font-size:.75rem;color:var(--mut)}.fl.off{filter:grayscale(1);opacity:.55}
+.wk{display:flex;gap:6px;margin-bottom:8px}
+.wk span{width:30px;height:30px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-size:.75rem;font-weight:700;color:var(--mut)}
+.wk span.on{background:linear-gradient(135deg,#ec4899,#7c3aed);border-color:transparent;color:#fff}.wk span.hj{border-color:#06b6d4}
+.gl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-bottom:6px;font-weight:700;font-size:.92rem}
+.gl select{font:inherit;font-size:.85rem;border:1px solid var(--line);border-radius:8px;padding:3px 6px;background:var(--bg);color:var(--ink)}
+.xp{margin:6px 0 0;font-size:.88rem;color:var(--mut)}
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(20px + env(safe-area-inset-bottom,0px));background:var(--btn);color:#fff;padding:10px 18px;border-radius:999px;font-weight:700;z-index:9;box-shadow:0 4px 18px #0004}
+@media(max-width:520px){.sk{grid-template-columns:1fr;justify-items:stretch}}
 .rs{background:none;border:0;color:var(--mut);cursor:pointer;font:inherit;text-decoration:underline;margin-top:20px}
 </style>
 </head>
@@ -62,6 +72,7 @@ textarea{min-height:170px;tab-size:4}
 <div class="w">
 <h1>Lógica em Java</h1>
 <p class="sub">Escolha um tópico e resolva na ordem: os exercícios ficam mais difíceis a cada passo. O último tópico simula perguntas de teste técnico de banco.</p>
+<div id="sk"></div>
 <div class="bar"><i id="pb"></i></div>
 <p class="tot" id="tot"></p>
 <div class="tabs" id="tabs" role="tablist"></div>
@@ -155,10 +166,10 @@ const $=id=>document.getElementById(id);
 function el(t,c,x){const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
 function cnt(t){return t.e.filter((_,i)=>S[t.id+i]).length}
 function prog(){const all=T.reduce((a,t)=>a+t.e.length,0),d=T.reduce((a,t)=>a+cnt(t),0);
-$('pb').style.width=(100*d/all)+'%';$('tot').textContent=d+' de '+all+' exercícios concluídos'}
+$('pb').style.width=(100*d/all)+'%';$('tot').textContent=d+' de '+all+' exercícios concluídos';streak()}
 function tabs(){const b=$('tabs');b.textContent='';T.forEach(t=>{const x=el('button','tab',t.n);x.setAttribute('role','tab');x.setAttribute('aria-selected',t.id===cur);
 x.appendChild(el('small',null,cnt(t)+'/'+t.e.length));x.onclick=()=>{cur=t.id;tabs();list()};b.appendChild(x)});const p=el('button','tab','Projetos para portfólio');p.setAttribute('role','tab');p.setAttribute('aria-selected',cur==='proj');p.onclick=()=>{cur='proj';tabs();list()};b.appendChild(p);const d=el('button','tab','Boas práticas');d.setAttribute('role','tab');d.setAttribute('aria-selected',cur==='dic');d.onclick=()=>{cur='dic';tabs();list()};b.appendChild(d);const q=el('button','tab','Testes de código');q.setAttribute('role','tab');q.setAttribute('aria-selected',cur==='cod');q.onclick=()=>{cur='cod';tabs();list()};b.appendChild(q)}
-function done(k,card){S[k]=true;save();card.classList.add('done');prog();tabs()}
+function done(k,card){if(!S[k])act(10);S[k]=true;save();card.classList.add('done');prog();tabs()}
 function list(){const L=$('list');L.textContent='';if(cur==='proj'){proj(L);return}if(cur==='dic'){dicas(L);return}if(cur==='cod'){cods(L);return}const t=T.find(x=>x.id===cur);
 t.e.forEach((ex,i)=>{const k=t.id+i,card=el('div','ex'+(S[k]?' done':''));
 const hd=el('div','hd');hd.appendChild(el('span','lv',['Fácil','Médio','Desafio','Avançado'][i]));hd.appendChild(el('span',null,ex.t==='out'?'Qual é a saída?':'Escreva o código'));card.appendChild(hd);
@@ -173,8 +184,8 @@ const r=el('div','row'),n=el('div');
 const h=el('button','btn','Ver dica'),s=el('button','btn','Ver solução'),d=el('button','btn p','Resolvi');
 h.onclick=()=>{n.textContent='';n.appendChild(el('div','note','Dica: '+ex.h))};
 s.onclick=()=>{n.textContent='';n.appendChild(el('pre',null,ex.s))};
-d.onclick=()=>done(k,card);
-r.append(h,s,d);card.appendChild(r);card.appendChild(n)}
+const rb=el('button','btn','Rodar');rb.onclick=()=>runIt(k,ta.value,n,card,false);d.onclick=()=>runIt(k,ta.value,n,card,true);
+r.append(h,s,rb,d);card.appendChild(r);card.appendChild(n)}
 L.appendChild(card)})}
 const P=[
 {n:'API de conta digital com Spring Boot',lv:'Comece por aqui',why:'É o projeto que mais se parece com o dia a dia de um banco: cadastro, saldo, transferência e extrato, com regras de negócio e consistência de dados.',st:'Java 21, Spring Boot 3, Spring Data JPA, PostgreSQL, Flyway, JUnit 5, Docker',s:[
@@ -331,7 +342,7 @@ const g=el('div','g2');g.style.marginTop='12px';
 const l=el('div');l.appendChild(el('p','q','O que fazer: '+k[1]));l.appendChild(el('div','note','Dica: '+k[2]));
 const r=el('div'),ta=el('textarea');ta.placeholder='Escreva o código aqui';ta.setAttribute('aria-label','Seu código');ta.spellcheck=false;
 const out=el('div','fb'),row=el('div','row');
-const ok=()=>{S['c'+i]=true;save();d.classList.add('done');up()};
+const ok=()=>{if(!S['c'+i])act(15);S['c'+i]=true;save();d.classList.add('done');up()};
 const b1=el('button','btn p','Corrigir'),b2=el('button','btn','Ver solução'),b3=el('button','btn','Marcar como resolvido');
 b1.onclick=()=>{out.textContent='';const code=ta.value.replace(/\/\/.*|\/\*[\s\S]*?\*\//g,'');
 if(!code.trim()){out.textContent='Escreva seu código primeiro.';return}
@@ -343,6 +354,145 @@ if(all)ok()};
 b2.onclick=()=>{out.textContent='';out.appendChild(el('pre',null,k[4]))};
 b3.onclick=()=>{ok();out.textContent='Marcado como resolvido.'};
 row.append(b1,b2,b3);r.append(ta,row,out);g.append(l,r);d.appendChild(g);L.appendChild(d)})}
+const R=(n,f)=>Array.from({length:n},(_,i)=>f(i+1)).join('\n');
+const Q={
+if2:{c:[[8,'Aprovado'],[6,'Recuperação'],[5,'Recuperação'],[4.5,'Reprovado']].map(([nota,o])=>({v:{nota},o}))},
+if3:{c:[[2024,'Bissexto'],[2000,'Bissexto'],[1900,'Não bissexto'],[2023,'Não bissexto']].map(([ano,o])=>({v:{ano},o}))},
+for2:{c:[3,7].map(n=>({v:{n},o:R(10,i=>n+' x '+i+' = '+n*i)}))},
+for3:{c:[1,3,4].map(n=>({v:{n},o:R(n,i=>'*'.repeat(i))}))},
+while2:{c:[[1234,'10'],[9,'9'],[505,'10']].map(([n,o])=>({v:{n},o}))},
+while3:{c:[[6,'8'],[1,'0'],[27,'111']].map(([n,o])=>({v:{n},o}))},
+dowhile2:{c:[{i:'-3\n-1\n5',sub:['5']},{i:'7',sub:['7']}]},
+arr2:{c:[[[3,9,2],'9'],[[-5,-2,-8],'-2'],[[4],'4']].map(([nums,o])=>({v:{nums},o}))},
+arr3:{c:[[[1,2,3,4],'4,3,2,1'],[[5,6,7],'7,6,5']].map(([v,o])=>({v:{v},e:'v.join(",")',o}))},
+str2:{c:[['arara','Sim'],['java','Não'],['a','Sim'],['radar','Sim']].map(([palavra,o])=>({v:{palavra},o}))},
+str3:{c:[['Banco','2'],['AEIOU','5'],['xyz','0']].map(([texto,o])=>({v:{texto},o}))},
+try2:{c:[['42','42'],['abc','Valor inválido'],['4x','Valor inválido']].map(([texto,o])=>({v:{texto},o}))},
+met2:{c:[['ehPrimo(7)','true'],['ehPrimo(1)','false'],['ehPrimo(15)','false'],['ehPrimo(2)','true']].map(([e,o])=>({e,o}))},
+met3:{c:[['fatorial(5)','120'],['fatorial(1)','1'],['fatorial(0)','1'],['fatorial(10)','3628800']].map(([e,o])=>({e,o}))},
+sw2:{c:[[1,'Domingo'],[4,'Quarta'],[7,'Sábado'],[9,'Inválido']].map(([dia,o])=>({v:{dia},o}))},
+al2:{l:1,c:[[[1,2,3,4,5,6],'1,3,5'],[[2,4],''],[[7,9],'7,9']].map(([nums,o])=>({v:{nums},e:'nums.join(",")',o}))},
+mx2:{c:[{v:{m:[[1,2],[3,4]]},sub:['3','7']},{v:{m:[[5],[1,1,1]]},sub:['5','3']}]},
+co2:{c:[{v:{palavras:['a','b','a']},o:'a: 2\nb: 1',srt:1}]},
+bk1:{d:'capital,taxa',c:[[1000,10,2,'1210.00'],[500,0,5,'500.00'],[100,5,1,'105.00']].map(([capital,taxa,meses,o])=>({v:{capital,taxa,meses},o}))},
+bk2:{d:'transacoes',c:[{v:{transacoes:[100,-30,50,-80]},sub:['40','80','2']},{v:{transacoes:[10,20]},sub:['30','0','2']}]},
+bk3:{c:[{v:{valores:[2,7,11,15],alvo:9},sub:['0','1']},{v:{valores:[3,2,4],alvo:6},sub:['1','2']}]},
+oo2:{s:[[/class\s+Conta/,'class Conta'],[/private\s+double\s+saldo/,'saldo privado (encapsulamento: só a própria classe altera)'],[/getSaldo\s*\(\s*\)/,'getter getSaldo() (única forma de ler o saldo)'],[/void\s+depositar\s*\(\s*double\s+\w+\s*\)/,'void depositar(double v)'],[/boolean\s+sacar\s*\(\s*double\s+\w+\s*\)/,'boolean sacar(double v)'],[/return\s+false[\s\S]*return\s+true|return\s+true[\s\S]*return\s+false/,'return false e return true (informa se o saque deu certo)']]},
+he2:{s:[[/abstract\s+class\s+Funcionario/,'abstract class Funcionario (não pode ser instanciada)'],[/abstract\s+double\s+bonus\s*\(\s*\)/,'abstract double bonus() (cada filha define o seu)'],[/class\s+Gerente\s+extends\s+Funcionario/,'Gerente extends Funcionario'],[/class\s+Analista\s+extends\s+Funcionario/,'Analista extends Funcionario'],[/0\.2/,'bônus de 20% do Gerente (salario * 0.20)'],[/0\.1/,'bônus de 10% do Analista (salario * 0.10)']]},
+ex2:{s:[[/class\s+SaldoInsuficienteException\s+extends\s+Exception/,'exceção checada (extends Exception)'],[/throws\s+SaldoInsuficienteException/,'throws na assinatura (avisa quem chama que pode falhar)'],[/throw\s+new\s+SaldoInsuficienteException/,'throw new SaldoInsuficienteException(...) (lança o erro)'],[/catch\s*\(\s*SaldoInsuficienteException/,'try/catch no uso (quem chama precisa tratar)']]}
+};
+const EX={Exception:null,RuntimeException:'Exception',ArithmeticException:'RuntimeException',IllegalArgumentException:'RuntimeException',NumberFormatException:'IllegalArgumentException',IllegalStateException:'RuntimeException',NullPointerException:'RuntimeException',IndexOutOfBoundsException:'RuntimeException',ArrayIndexOutOfBoundsException:'IndexOutOfBoundsException'};
+const JC={};Object.keys(EX).forEach(n=>{JC[n]=class extends Error{constructor(m){super(m);this.jn=n}}});
+const JE=(n,m)=>new JC[n](m);
+const jm=(e,n)=>{let c=e&&e.jn;while(c){if(c===n)return true;c=EX[c]}return n==='Throwable'&&!!e};
+(function(){const P=(o,m)=>Object.keys(m).forEach(k=>Object.defineProperty(o,k,{value:m[k],writable:true,configurable:true,enumerable:false}));
+P(Array.prototype,{$size(){return this.length},get(i){return this[i]},add(x){this.push(x);return true},remove(x){if(Number.isInteger(x))return this.splice(x,1)[0];const i=this.indexOf(x);if(i>=0)this.splice(i,1);return i>=0},removeIf(f){for(let i=this.length-1;i>=0;i--)if(f(this[i]))this.splice(i,1)},contains(x){return this.includes(x)},isEmpty(){return !this.length}});
+P(String.prototype,{equals(o){return this.valueOf()===o},equalsIgnoreCase(o){return this.toLowerCase()===String(o).toLowerCase()},contains(x){return this.includes(x)},isEmpty(){return !this.length}});
+P(Set.prototype,{$size(){return this.size},contains(x){return this.has(x)}});
+P(Map.prototype,{$size(){return this.size},put(k,v){this.set(k,v)},getOrDefault(k,d){return this.has(k)?this.get(k):d},containsKey(k){return this.has(k)},entrySet(){return [...this].map(([k,v])=>({getKey:()=>k,getValue:()=>v}))},keySet(){return [...this.keys()]}});
+P(Error.prototype,{getMessage(){return this.message}})})();
+const fm=x=>x===null?'null':Array.isArray(x)?'['+x.map(fm).join(', ')+']':x instanceof Map?'{'+[...x].map(([k,v])=>k+'='+fm(v)).join(', ')+'}':x instanceof Set?'['+[...x].join(', ')+']':String(x);
+const fmt=(f,...a)=>{let i=0;return String(f).replace(/%([-0]?)(\d*)(?:\.(\d+))?([dfsn%])/g,(m,fl,w,p,t)=>{if(t==='%')return'%';if(t==='n')return'\n';const v=a[i++];const r=t==='f'?(+v).toFixed(p===undefined?6:+p):t==='d'?String(Math.trunc(+v)):String(v);return w?(fl==='-'?r.padEnd(+w):r.padStart(+w,fl==='0'?'0':' ')):r})};
+class Sc{constructor(s){this.s=s||'';this.p=0}
+tok(){const m=/\S+/g;m.lastIndex=this.p;const r=m.exec(this.s);if(!r)throw JE('RuntimeException','NoSuchElementException: o teste não forneceu mais entradas');this.p=m.lastIndex;return r[0]}
+next(){return this.tok()}
+nextInt(){const t=this.tok();if(!/^[+-]?\d+$/.test(t))throw JE('IllegalArgumentException','InputMismatchException');return +t}
+nextDouble(){return +this.tok()}
+nextLine(){if(this.p>=this.s.length)throw JE('RuntimeException','NoSuchElementException: o teste não forneceu mais entradas');let e=this.s.indexOf('\n',this.p);if(e<0)e=this.s.length;const r=this.s.slice(this.p,e);this.p=e+1;return r}
+hasNext(){return /\S/.test(this.s.slice(this.p))}
+hasNextLine(){return this.p<this.s.length}
+close(){}}
+const SA=a=>{const bad=(p)=>typeof p==='string'&&/^-?\d+$/.test(p);return new Proxy(a,{get(t,p,r){if(bad(p)&&(+p<0||+p>=t.length))throw JE('ArrayIndexOutOfBoundsException','Index '+p+' out of bounds for length '+t.length);return Reflect.get(t,p,r)},set(t,p,v,r){if(bad(p)&&(+p<0||+p>=t.length))throw JE('ArrayIndexOutOfBoundsException','Index '+p+' out of bounds for length '+t.length);return Reflect.set(t,p,v,r)}})};
+const JS=Object.assign(x=>String(x),{format:fmt,valueOf:x=>String(x),join:(d,...a)=>a.join(d)});
+function tr(src,dbl){
+let s=src.replace(/\/\/.*|\/\*[\s\S]*?\*\//g,'');
+const D=new Set(dbl);
+for(const m of s.matchAll(/\b(?:double|float)\b([^;(){}]*)/g))m[1].split(',').forEach(t=>{const x=t.match(/^\s*(?:(?:double|float)\s+)?(?:\[\s*\]\s*)?(\w+)/);if(x)D.add(x[1])});
+const dv=x=>/\$D\(|\d\.\d/.test(x)||[...x.matchAll(/[A-Za-z_]\w*/g)].some(t=>D.has(t[0]));
+s=s.replace(/System\.out\.(println|printf|print)\s*\(/g,'$1(').replace(/new\s+Scanner\s*\(\s*System\.in\s*\)/g,'new Scanner($inp)');
+s=s.replace(/(case\s+[^:\n>]+?|default)\s*->\s*([^;{]+);/g,'$1: $2; break;').replace(/\b(\w+)\s*->\s*/g,'$1 => ');
+s=s.replace(/(?:public\s+|private\s+|protected\s+)?static\s+[\w<>\[\],]+\s+(\w+)\s*\(([^)]*)\)\s*(?:throws\s+[\w,\s]+)?\{/g,(m,n,p)=>'function '+n+'('+p.split(',').map(x=>x.trim().split(/\s+/).pop()).filter(Boolean).join(',')+'){');
+s=s.replace(/for\s*\(\s*(?:final\s+)?[^;:()]+?\s(\w+)\s*:\s*/g,'for (let $1 of ');
+s=s.replace(/\(\s*(?:double|float)\s*\)\s*(\w+|\([^()]*\))/g,'$D($1)').replace(/\(\s*(?:int|long)\s*\)\s*(\w+|\([^()]*\))/g,'Math.trunc($1)');
+s=s.replace(/new\s+(?:int|long|short|byte|double|float)\s*\[([^\]]+)\]/g,'$A(new Array($1).fill(0))').replace(/new\s+String\s*\[([^\]]+)\]/g,'$A(new Array($1).fill(null))').replace(/new\s+boolean\s*\[([^\]]+)\]/g,'$A(new Array($1).fill(false))');
+s=s.replace(/new\s+(?:ArrayList|LinkedList)\s*<[^>]*>\s*\(\s*\)/g,'[]').replace(/new\s+(?:HashMap|TreeMap|LinkedHashMap)\s*<[^>]*>\s*\(\s*\)/g,'new Map()').replace(/new\s+(?:HashSet|TreeSet|LinkedHashSet)\s*<[^>]*>\s*\(\s*\)/g,'new Set()');
+s=s.replace(/\b(?:List|ArrayList|Set|HashSet|Map|HashMap)\s*<[^;=()]*>\s+(\w+)/g,'let $1');
+s=s.replace(/(\w+)\s*\/=\s*([^;]+);/g,(m,n,e)=>D.has(n)?n+' /= '+e+';':n+' = $i('+n+', '+e+');');
+s=s.replace(/\.length\(\)/g,'.length').replace(/\.size\(\)/g,'.$size()');
+s=s.replace(/((?:\$D\()?[\w.\[\]]+\)?|\([^()]*\))\s*\/\s*([\w.\[\]]+(?:\([^()]*\))?|\([^()]*\))/g,(m,l,r)=>dv(l)||dv(r)?l+' / '+r:'$i('+l+', '+r+')');
+s=s.replace(/catch\s*\(\s*([\w|]+)\s+(\w+)\s*\)\s*\{/g,"catch($e){if(!$m($e,'$1'))throw $e;let $2=$e;");
+s=s.replace(/\bfinal\s+/g,'');
+s=s.replace(/\b(?:int|long|short|byte|double|float|boolean|char|String)\s*(?:\[\s*\]\s*)+(\w+)\s*=\s*\{([^{}]*)\}/g,'let $1 = $A([$2])').replace(/\b(?:int|long|short|byte|double|float|boolean|char|String)\s*(?:\[\s*\]\s*)+(\w+)/g,'let $1');
+s=s.replace(/\b(?:int|long|short|byte|double|float|boolean|char|String|Scanner|var)\s+(?=[A-Za-z_]\w*\s*(?:=|;|,))/g,'let ');
+s=s.replace(/\b(for|while)\s*(\([^\n{]*\))\s*\{/g,'$1 $2 { $t();').replace(/\bdo\s*\{/g,'do { $t();');
+return s}
+const errMsg=e=>e instanceof SyntaxError?'erro de sintaxe ('+e.message+'). Confira chaves, parênteses, ponto e vírgula e use só o trecho pedido, sem class nem main.':e instanceof ReferenceError?'algo não existe: '+e.message.replace(' is not defined','')+'. Declare a variável antes de usar ou confira o nome.':e instanceof RangeError?'recursão ou laço sem fim.':e&&e.jn==='LOOP'?'seu código parece ter um laço infinito (passou de 2 milhões de voltas).':e&&e.jn?'exceção não tratada: '+e.jn+': '+e.message:'erro ao executar: '+(e&&e.message||e);
+function runCase(src,q,cs){
+let o='',steps=0;const inp=cs.i||'';
+const rt=Object.assign({println:(...a)=>{o+=(a.length?fm(a[0]):'')+'\n'},print:x=>{o+=fm(x)},printf:(f,...a)=>{o+=fmt(f,...a)},Scanner:Sc,$inp:inp,
+Integer:{parseInt(x){if(!/^\s*[+-]?\d+\s*$/.test(x))throw JE('NumberFormatException','For input string: "'+x+'"');return parseInt(x,10)},MAX_VALUE:2147483647,MIN_VALUE:-2147483648,valueOf:x=>+x},
+Double:{parseDouble(x){if(String(x).trim()===''||isNaN(+x))throw JE('NumberFormatException','For input string: "'+x+'"');return +x}},
+String:JS,$A:SA,$D:x=>x,$m:jm,$i:(a,b)=>{if(b===0)throw JE('ArithmeticException','/ by zero');return Math.trunc(a/b)},
+$t:()=>{if(++steps>2e6){const e=new Error('LOOP');e.jn='LOOP';throw e}}},JC);
+try{
+const dbl=(q.d||'').split(',').filter(Boolean);
+Object.entries(cs.v||{}).forEach(([k,x])=>{if(typeof x==='number'&&!Number.isInteger(x))dbl.push(k)});
+const code=tr(src,dbl),vv=JSON.parse(JSON.stringify(cs.v||{}));
+for(const k in vv)if(Array.isArray(vv[k])&&!q.l)vv[k]=SA(vv[k]);
+const nm=Object.keys(vv);
+const body='"use strict";const {'+Object.keys(rt).join(',')+'}=$rt;'+(nm.length?'let {'+nm.join(',')+'}=$v;':'')+'{\n'+code+'\n'+(cs.e?'println('+cs.e+');':'')+'\n}';
+new Function('$rt','$v',body)(rt,vv);
+}catch(e){return{o,err:errMsg(e)}}
+return{o}}
+const nz=s=>String(s).replace(/\r/g,'').split('\n').map(l=>l.replace(/\s+$/,'').replace(/(\d)\.0\b/g,'$1')).join('\n').trim();
+function same(o,cs){
+if(cs.sub){const n=(o.match(/-?\d+(?:\.\d+)?/g)||[]).map(Number);let j=0;for(const x of n)if(j<cs.sub.length&&x===+cs.sub[j])j++;return j===cs.sub.length}
+let a=nz(o),b=nz(cs.o);if(cs.srt){a=a.split('\n').sort().join('\n');b=b.split('\n').sort().join('\n')}return a===b}
+function runIt(k,src,n,card,mark){
+n.textContent='';const q=Q[k];
+const say=(t,ok)=>{const p=el('p','q',t);p.style.fontWeight='700';p.style.color=ok?'var(--ok)':'var(--no)';return p};
+if(!src.replace(/\/\/.*|\/\*[\s\S]*?\*\//g,'').trim()){n.appendChild(say('✘ Seu código está vazio, então está errado: ele não passou nos testes. Escreva a solução e tente de novo.',0));return}
+if(!q){if(mark)done(k,card);else n.appendChild(say('Este exercício ainda não tem testes automáticos.',0));return}
+if(q.s){const code=src.replace(/\/\/.*|\/\*[\s\S]*?\*\//g,''),rs=q.s.map(x=>[x[0].test(code),x[1]]),h=rs.filter(x=>x[0]).length,all=h===rs.length;
+n.appendChild(say(all?(mark?'✔ Acertou! Passou em todos os testes.':'✔ Passou em todos os testes. Clique em Resolvi para marcar como concluído.'):'✘ Seu código está errado: não passou nos testes ('+h+' de '+rs.length+').',all));
+n.appendChild(el('p','q','Este exercício usa classes, que o executor ainda não roda. Os testes conferem a estrutura do código.'));
+rs.forEach(x=>{const p=el('p','q',(x[0]?'✔ Certo: ':'✘ Faltou ou está diferente: ')+x[1]);p.style.margin='4px 0';p.style.color=x[0]?'var(--ok)':'var(--no)';n.appendChild(p)});
+if(all&&mark)done(k,card);return}
+let pass=0;const boxes=[];
+q.c.forEach((cs,j)=>{const r=runCase(src,q,cs),ok=!r.err&&same(r.o,cs);if(ok)pass++;
+const vt=[Object.entries(cs.v||{}).map(([a,b])=>a+' = '+JSON.stringify(b)).join(', '),cs.e?'chamada: '+cs.e:'',cs.i?'entradas: '+cs.i.replace(/\n/g,', '):''].filter(Boolean).join('; ');
+const bx=el('div','note');bx.style.margin='8px 0';bx.style.borderLeft='4px solid '+(ok?'var(--ok)':'var(--no)');
+const hd=el('b',null,(ok?'✔ Passou':'✘ Não passou')+' no teste '+(j+1)+(vt?' ('+vt+')':''));hd.style.color=ok?'var(--ok)':'var(--no)';bx.appendChild(hd);
+bx.appendChild(el('div','lb','Seu código imprimiu:'));bx.appendChild(el('pre',null,r.err?'(não conseguiu rodar)':(r.o.trim()||'(nada foi impresso)')));
+if(r.err){const p=el('p','q','✘ '+r.err);p.style.color='var(--no)';bx.appendChild(p)}
+else if(!ok){bx.appendChild(el('div','lb','O teste esperava:'));bx.appendChild(el('pre',null,cs.sub?'números nesta ordem: '+cs.sub.join(', '):cs.o))}
+boxes.push(bx)});
+const all=pass===q.c.length;
+n.appendChild(say(all?(mark?'✔ Acertou! Passou em todos os testes ('+pass+' de '+q.c.length+').':'✔ Passou em todos os testes ('+pass+' de '+q.c.length+'). Clique em Resolvi para marcar como concluído.'):(mark?'✘ Seu código está errado: não passou nos testes ('+pass+' de '+q.c.length+').':'Resultado: passou em '+pass+' de '+q.c.length+' testes.'),all));
+boxes.forEach(b=>n.appendChild(b));
+const ft=el('p','q','As variáveis do enunciado (como nota, n, v) já existem em cada teste. O executor roda Java simples no navegador, e valores double inteiros aparecem sem o .0 (75 em vez de 75.0).');ft.style.cssText='font-size:.85rem;color:var(--mut)';n.appendChild(ft);
+if(all&&mark)done(k,card)}
+const dk=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const lg=()=>S._d||(S._d={});
+function calc(){const L=lg(),t=new Date(),back=i=>new Date(t.getFullYear(),t.getMonth(),t.getDate()-i),has=d=>((L[dk(d)]||{}).n||0)>0;
+let cur=0,i=has(t)?0:1;while(has(back(i))){cur++;i++}
+let best=0,run=0,prev=null;Object.keys(L).filter(k=>L[k].n>0).sort().forEach(k=>{const d=new Date(k+'T00:00:00');run=prev&&Math.round((d-prev)/864e5)===1?run+1:1;prev=d;best=Math.max(best,run)});
+return{cur,best:Math.max(best,cur),xp:Object.values(L).reduce((a,x)=>a+(x.xp||0),0),hoje:(L[dk(t)]||{}).n||0,risk:cur>0&&!has(t)}}
+function toast(m){const o=$('toast');if(o)o.remove();const e=el('div',null,m);e.id='toast';e.setAttribute('role','status');document.body.appendChild(e);setTimeout(()=>e.remove(),3800)}
+function act(xp){const k=dk(new Date()),L=lg(),t=L[k]||(L[k]={n:0,xp:0}),g=S._g||3,was=t.n;t.n++;t.xp+=xp;save();streak();
+const c=calc(),p=[];if(was===0)p.push('🔥 Sequência de '+c.cur+(c.cur===1?' dia':' dias')+'!');if(t.n===g)p.push('🎯 Meta de hoje concluída!');if(p.length)toast(p.join(' '))}
+function streak(){const c=calc(),g=S._g||3,e=$('sk');if(!e)return;e.textContent='';e.className='sk';
+const f=el('div','fl'+(c.cur?'':' off'));f.appendChild(document.createTextNode('🔥'));f.appendChild(el('b',null,c.cur+(c.cur===1?' dia':' dias')));f.appendChild(el('small',null,'de sequência'));
+const r=el('div'),wk=el('div','wk'),t=new Date(),off=(t.getDay()+6)%7;
+['seg','ter','qua','qui','sex','sáb','dom'].forEach((n,j)=>{const d=new Date(t.getFullYear(),t.getMonth(),t.getDate()-off+j),on=((lg()[dk(d)]||{}).n||0)>0,s=el('span',(on?'on':'')+(j===off?' hj':''),n[0].toUpperCase());s.title=n+(on?': estudou':'');wk.appendChild(s)});
+r.appendChild(wk);
+const gl=el('div','gl');gl.appendChild(el('span',null,'Meta de hoje: '+Math.min(c.hoje,g)+' de '+g+(c.hoje>=g?' ✓':'')));
+const sl=el('select');sl.setAttribute('aria-label','Meta diária');[[1,'Leve (1)'],[3,'Regular (3)'],[5,'Intenso (5)']].forEach(([v,n])=>{const o=el('option',null,n);o.value=v;if(v===g)o.selected=true;sl.appendChild(o)});
+sl.onchange=()=>{S._g=+sl.value;save();streak()};gl.appendChild(sl);r.appendChild(gl);
+const bar=el('div','bar'),i=el('i');i.style.width=Math.min(100,100*c.hoje/g)+'%';bar.appendChild(i);r.appendChild(bar);
+r.appendChild(el('p','xp','⭐ '+c.xp+' XP · nível '+(Math.floor(c.xp/100)+1)+' · maior sequência: '+c.best+(c.best===1?' dia':' dias')));
+r.appendChild(el('p','xp',c.risk?'⚠️ Resolva 1 exercício hoje para não perder sua sequência!':c.hoje===0?'Resolva um exercício hoje para começar o dia.':'Muito bem! Volte amanhã para manter a sequência.'));
+e.append(f,r)}
 $('rs').onclick=()=>{if(confirm('Apagar todo o progresso?')){S={};save();prog();tabs();list()}};
 prog();tabs();list();
 </script>
